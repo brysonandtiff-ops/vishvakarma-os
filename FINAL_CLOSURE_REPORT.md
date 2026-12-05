@@ -60,7 +60,7 @@ The previously reported full-suite result of `17 failed | 1021 passed` cannot be
 
 ## Certification rule
 
-Vishvakarma.OS must not be described as `READY`, `100% passing`, `production certified`, or `PHIRO certified` until all P0 issues are closed and the exact final SHA passes the complete authoritative gates.
+Vishvakarma.OS must not be described as `READY`, `100% passing`, `production certified`, or `SIRE certified` until all P0 issues are closed and the exact final SHA passes the complete authoritative gates.
 
 ## Historical note
 

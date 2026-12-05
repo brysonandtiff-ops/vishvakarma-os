@@ -26,6 +26,6 @@ CERTIFICATION BLOCKERS
 6. Final evidence must be bound to one clean immutable exact SHA.
 
 GOVERNANCE RULE
-Do not claim READY, 100% passing, production certified, enterprise verified, or PHIRO certified until every blocker above is closed with fresh evidence against the final SHA.
+Do not claim READY, 100% passing, production certified, enterprise verified, or S.I.R.E. certified until every blocker above is closed with fresh evidence against the final SHA.
 
 Historical governance modules and prior red-team reports may still be valid point-in-time artifacts, but their old counts and readiness conclusions are not current certification evidence.
