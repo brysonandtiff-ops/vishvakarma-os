@@ -1,5 +1,23 @@
 # Vishvakarma.OS
 
+<!-- SIRE-FLEET-STATUS:BEGIN -->
+## Current status (5 Dec 2026)
+
+_This section is generated from the repository and from a cloud capture run. It replaces older status text and is not a release certificate._
+
+| Item | Status |
+|---|---|
+| Latest commit on `main` | `68289d0` (2026-11-24): docs: point README at SIRE completion and build laws (#221) |
+| Stack | react + vite + three |
+| Version (package.json) | 1.5.0 |
+| Open pull requests | 51. Newest: #222 2026-11-24 chore: stop tracking .cursor/auto-ship/run.log |
+| Newer work | Some of the latest work may still be in open pull requests, not yet on this branch. |
+| Cloud capture | `vishvakarma-os`: Chromium phone-size (412×915) walkthrough 21 s + 4 screenshots; page errors 0, console errors 1 |
+| Evidence files | Owner's private Google Drive folder *S.I.R.E. Fleet Evidence 2026-12-05*; SHA-256 hashes listed in the manifest there |
+| Real-phone test (Android 17) | NOT RUN: still needs the owner's phone |
+| Release | HOLD |
+<!-- SIRE-FLEET-STATUS:END -->
+
 Vishvakarma.OS is an iPad-first, browser-native architectural workstation for 2D planning, live 3D review, governance, exports, and AI-assisted design.
 
 ## Start here
