@@ -73,7 +73,8 @@ jobs:
 
   browser-certification:
     name: Cross-browser and strict release certification
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is now ubuntu-26.04, where Playwright 1.60 cannot install browsers.
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
       PLAYWRIGHT_BROWSERS: all
