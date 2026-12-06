@@ -21,14 +21,20 @@ const deviceMatrix = [
   ['phone-landscape', iPhoneLandscape],
 ] as const;
 
-async function expectGoogleOnlyAuth(page: Page) {
+// Current AuthLoginCard contract (same as e2e/auth-private-routes.spec.ts):
+// Google SSO primary + optional Supabase one-time email link. Still no password
+// login and no local-workspace bypass.
+async function expectGoogleAndEmailLinkAuth(page: Page) {
   await expect(page.getByTestId('auth-page')).toBeVisible({ timeout: 30_000 });
   const googleSso = page.getByTestId('google-sso-button');
   await expect(googleSso).toBeVisible({ timeout: 15_000 });
   await expect(googleSso).toHaveText(/continue with google sso/i);
-  await expect(page.getByText(/magic link/i)).toHaveCount(0);
+  await expect(
+    page.getByText(/sign in with google sso or request a secure one-time email link through supabase/i),
+  ).toBeVisible();
+  await expect(page.getByTestId('email-magic-link-button')).toBeVisible();
+  await expect(page.locator('input[type="email"]')).toHaveCount(1);
   await expect(page.locator('input[type="password"]')).toHaveCount(0);
-  await expect(page.locator('input[type="email"]')).toHaveCount(0);
   await expect(page.getByText(/enter local workspace/i)).toHaveCount(0);
 }
 
@@ -36,10 +42,10 @@ test.describe('full real-customer device audit', () => {
   test.setTimeout(120_000);
 
   for (const [deviceName, viewport] of deviceMatrix) {
-    test(`auth is Google-only and layout-safe on ${deviceName}`, async ({ page }) => {
+    test(`auth offers Google SSO and email link and is layout-safe on ${deviceName}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto('/auth', { waitUntil: 'domcontentloaded' });
-      await expectGoogleOnlyAuth(page);
+      await expectGoogleAndEmailLinkAuth(page);
       await assertNoHorizontalOverflow(page);
       await assertTouchTargets(page, ['button', 'a.touch-target'], viewport.width < 700 ? 42 : 44);
     });

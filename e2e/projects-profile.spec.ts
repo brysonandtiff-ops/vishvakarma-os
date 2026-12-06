@@ -10,7 +10,7 @@ import {
 
 async function settleProjects(page: Page) {
   await page.goto('/projects', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: /your projects/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { level: 1, name: /welcome back/i })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId('projects-loading-skeleton')).toBeHidden({ timeout: 30_000 });
 }
 
@@ -36,12 +36,12 @@ test.describe('projects and profile (e2e local access)', () => {
   test('/projects shows local mode guidance when cloud is unconfigured', async ({ page }) => {
     await settleProjects(page);
     await expect(page.getByText(/local draft mode/i).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: /new in editor|open editor/i }).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /^new project$/i }).filter({ visible: true }).first()).toBeVisible();
   });
 
-  test('new in editor CTA navigates to editor', async ({ page }) => {
+  test('New Project CTA navigates to editor', async ({ page }) => {
     await settleProjects(page);
-    await page.getByRole('link', { name: /new in editor/i }).filter({ visible: true }).first().click();
+    await page.getByRole('link', { name: /^new project$/i }).filter({ visible: true }).first().click();
     await expect(page).toHaveURL(/\/editor$/);
     await expect(page.getByTestId('editor-top-bar')).toBeVisible({ timeout: 60_000 });
   });

@@ -64,6 +64,6 @@ test.describe('marketing pages', () => {
   test('/reset-password redirects to auth with notice', async ({ page }) => {
     await page.goto('/reset-password', { waitUntil: 'domcontentloaded' });
     await expect(page).toHaveURL(/\/auth$/);
-    await expect(page.getByText(/password reset is not available/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/password reset is not required/i)).toBeVisible({ timeout: 15_000 });
   });
 });
