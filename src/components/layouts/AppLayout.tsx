@@ -110,7 +110,7 @@ function TopCommandBar({ onNavigate, mobileOpen, onMobileOpenChange }: { onNavig
         </TooltipProvider>
 
         {/* Search */}
-        <button onClick={openCommandPalette} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-vish-navy-700/50 text-vish-text-300 transition-colors">
+        <button type="button" onClick={openCommandPalette} aria-label="Open command palette" className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-vish-navy-700/50 text-vish-text-300 transition-colors">
           <Search className="w-4 h-4" />
         </button>
 
@@ -134,7 +134,7 @@ function TopCommandBar({ onNavigate, mobileOpen, onMobileOpenChange }: { onNavig
         {/* Mobile menu trigger */}
         <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="tablet:hidden lg:hidden text-vish-text-100">
+            <Button variant="ghost" size="icon" aria-label="Open navigation" className="tablet:hidden lg:hidden text-vish-text-100">
               <Menu className="w-5 h-5" />
             </Button>
           </SheetTrigger>

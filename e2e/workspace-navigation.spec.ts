@@ -7,10 +7,10 @@ import {
 
 const sidebarLinks = [
   { name: 'Blueprint Editor', path: '/editor', testId: 'editor-top-bar' },
-  { name: 'Projects', path: '/projects', heading: /your projects/i },
+  { name: 'Projects', path: '/projects', heading: /welcome back/i },
   { name: 'Profile', path: '/profile', heading: /^profile$/i },
   { name: 'Spec Center', path: '/spec-center', heading: /spec center/i },
-  { name: 'Registry', path: '/registry', heading: /registry center/i },
+  { name: 'Registry Center', path: '/registry', heading: /registry center/i },
   { name: 'Change Requests', path: '/change-requests', heading: /change request/i },
   { name: 'Release Center', path: '/releases', heading: /release center/i },
   { name: 'World Records', path: '/world-records', heading: /world record registry/i },
@@ -19,7 +19,7 @@ const sidebarLinks = [
 
 async function openWorkspaceShell(page: Page) {
   await page.goto('/projects', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: /your projects/i })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { level: 1, name: /welcome back/i })).toBeVisible({ timeout: 30_000 });
   await expandSidebarIfCollapsed(page);
 }
 
@@ -58,7 +58,7 @@ test.describe('workspace navigation (e2e local access)', () => {
       const trigger = page.getByRole('button', { name: /open command palette/i }).filter({ visible: true }).first();
       await expect(trigger).toBeVisible({ timeout: 15_000 });
       await trigger.click({ force: true });
-      const input = page.getByPlaceholder(/jump to a workspace/i);
+      const input = page.getByPlaceholder(/search routes, tools, tutorials/i);
       await expect(input).toBeVisible({ timeout: 15_000 });
       return input;
     };
@@ -79,7 +79,7 @@ test.describe('workspace navigation (e2e local access)', () => {
   test('mobile sheet drawer navigates to spec center', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/projects', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('heading', { name: /your projects/i })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { level: 1, name: /welcome back/i })).toBeVisible({ timeout: 30_000 });
 
     const declineAnalytics = page.getByRole('button', { name: /decline/i });
     if (await declineAnalytics.isVisible().catch(() => false)) {
@@ -91,6 +91,9 @@ test.describe('workspace navigation (e2e local access)', () => {
     await openNavigation.click({ force: true });
     const specCenter = visibleLink(page, 'Spec Center');
     await expect(specCenter).toBeVisible({ timeout: 15_000 });
+    // The drawer slides in from the left; wait until the link is fully on screen
+    // before the forced click, or the click lands mid-animation.
+    await expect(specCenter).toBeInViewport({ ratio: 1, timeout: 15_000 });
     await specCenter.click({ force: true });
     await expect(page).toHaveURL(/\/spec-center$/);
     await expect(page.getByRole('heading', { name: /spec center/i }).first()).toBeVisible({ timeout: 30_000 });
