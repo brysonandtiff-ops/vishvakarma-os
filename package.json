@@ -2,6 +2,10 @@
   "name": "vishvakarma-os",
   "version": "1.5.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brysonandtiff-ops/vishvakarma-os.git"
+  },
   "type": "module",
   "packageManager": "pnpm@9.15.0",
   "engines": {

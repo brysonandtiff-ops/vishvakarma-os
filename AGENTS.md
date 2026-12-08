@@ -10,9 +10,7 @@ Short onboarding for Cursor, ChatGPT, Codex, and other coding agents working in 
 
 ## Workspace boundary
 
-- **Work only in `vishvakarma-os-live/`** — this directory is the git root and contains all application code
-- The parent `Vishvakarma-os/` folder is a thin workspace wrapper; do not create parallel app trees there
-- Open Cursor at `vishvakarma-os-live` when possible so hooks resolve the correct git root
+Open the Git checkout in your editor and run commands from its root. Use `git rev-parse --show-toplevel` to locate it.
 
 ## Instruction precedence
 
@@ -57,7 +55,7 @@ Unified runner: `node scripts/run-pipeline.mjs --tier=<name>` (alias: `pnpm run 
 | `verify:ci` | `pnpm run verify:ci` | Pre-deploy — adds `test:routes` |
 | `ci` | `pnpm run ci` | Full GitHub Actions parity (needs live Supabase env for some steps) |
 | `release` | `pnpm run release:gates` | 13-gate release manifest |
-| `post-deploy` | `pnpm run stability:post-deploy` | Production smoke after Vercel deploy |
+| `post-deploy` | `pnpm run stability:post-deploy` | Post-deployment production smoke |
 | `repairbot:fast` | `pnpm run repairbot:fast` | After routine edits |
 | `repairbot:medium` | `pnpm run repairbot:medium` | Before declaring a feature done |
 | `repairbot:full` | `pnpm run repairbot:full` | Push-level verification (verify + env preflight) |

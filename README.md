@@ -13,7 +13,11 @@ All application code, documentation, migrations, and development commands live a
 
 ## Local development
 
+Use Node.js 20 (see `.nvmrc`) and pnpm 9.15.0. The default branch is `main`.
+
 ```bash
+git clone https://github.com/brysonandtiff-ops/vishvakarma-os.git
+cd vishvakarma-os
 pnpm install --frozen-lockfile
 cp .env.example .env.local
 pnpm run dev

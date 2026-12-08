@@ -1,17 +1,10 @@
 # Deployment Guide
 
-## Vercel (production)
+## Cloudflare Pages
 
-1. Connect GitHub repo to Vercel (`brysonandtiff-ops/vishvakarma-os`).
-2. Set Supabase and Stripe env vars per [VERCEL_ENV.md](VERCEL_ENV.md).
-3. Set canonical production origin env values:
-   - `VITE_AUTH_REDIRECT_ORIGIN=https://vishvakarma-os.app`
-   - `APP_URL=https://vishvakarma-os.app`
-4. Build command: `pnpm run build` (configured in `vercel.json`).
-5. Output directory: `dist/`.
-6. Apply Supabase migrations: `npx supabase link --project-ref jyocvwipthswfcmvqgqe && npx supabase db push`.
+The production target is the Cloudflare Pages project `vishvakarma-os` at `https://vishvakarma-os.app`. Build with `pnpm run build` from the Git root. Pages serves `dist/` and loads API functions from `functions/`. Runtime settings are in [wrangler.jsonc](../../wrangler.jsonc).
 
-The Vercel subdomain `https://vishvakarma-os.vercel.app` is a fallback/debug alias only. Use `https://vishvakarma-os.app` for launch, auth, Stripe return URLs, and valuation/operator docs.
+Verify the candidate commit and its preview before promotion. After promotion, check the canonical domain and record the deployed source SHA. Follow the [Pages certification procedure](CLOUDFLARE_PRODUCTION_CERTIFICATION.md).
 
 ## Required production environment
 
@@ -29,7 +22,7 @@ The Vercel subdomain `https://vishvakarma-os.vercel.app` is a fallback/debug ali
 
 Remove deprecated Firebase vars: `VITE_FIREBASE_*`, `VITE_BACKEND_PROVIDER`, `BACKEND_PROVIDER`.
 
-## Deploy script
+## Vercel fallback deployment
 
 ```bash
 pnpm run deploy:vercel

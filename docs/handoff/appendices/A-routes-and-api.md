@@ -2,16 +2,37 @@
 
 # Appendix A — Routes and API
 
-Generated: 2026-06-26T11:12:49.851Z
+Generated: 2026-12-08T08:15:03.135Z
 
 ## Client routes (`src/routes.tsx`)
 
 | Name | Path | Component | Access | Notes |
 |------|------|-----------|--------|-------|
+| Landing | `/` | WorkInProgressPage | public |  |
+| Features | `/features` | FeaturesPage | public |  |
+| Account Access | `/auth` | AuthPage | public |  |
+| Reset Password | `/reset-password` | ResetPasswordPage | public |  |
+| Akasha Cast Viewer | `/cast/:token` | CastViewerPage | public |  |
+| Not Found | `/404` | NotFoundPage | public |  |
+| Terms of Service | `/terms` | TermsPage | public |  |
+| Privacy Policy | `/privacy` | PrivacyPage | public |  |
+| Blueprint Editor | `/editor` | EditorPage | private |  |
+| Lite Editor | `/editor-lite` | LiteEditorPage | private |  |
+| 3D Room | `/3d-room` | ThreeDRoomPage | private |  |
+| Projects | `/projects` | ProjectsPage | private |  |
+| Design Optimization | `/optimization` | OptimizationPage | private |  |
+| Profile | `/profile` | ProfilePage | private |  |
+| Spec Center | `/spec-center` | SpecCenterPage | private |  |
+| Registry Center | `/registry` | RegistryPage | private |  |
+| Change Requests | `/change-requests` | ChangeRequestsPage | private |  |
+| Release Center | `/releases` | ReleasesPage | private |  |
+| World Records | `/world-records` | WorldRecordsPage | private |  |
+| Audit Log | `/audit` | AuditLogPage | private |  |
+| Pricing | `/pricing` | PricingPage | public | Flag: `VITE_PRICING_PAGE_ENABLED` |
 
-Catch-all `*` → `NotFound` (see `src/App.tsx`).
+Catch-all `*` → `AuthAwareNotFound` (see `src/AppRoutes.tsx`).
 
-Pricing route conditional in source: `PRICING_PAGE_ENABLED` = false.
+Pricing route conditional in source: `PRICING_PAGE_ENABLED` = true.
 
 ## Serverless API (`api/`)
 
@@ -19,10 +40,10 @@ Pricing route conditional in source: `PRICING_PAGE_ENABLED` = false.
 |-----------|-------------|
 | `POST /api/ai/extract-requirements` | `api/ai/extract-requirements.ts` |
 | `POST /api/ai/parse-site-documents` | `api/ai/parse-site-documents.ts` |
-| `POST /api/cast/evidence` | `api/cast/evidence.ts` |
-| `POST /api/cast/join` | `api/cast/join.ts` |
-| `POST /api/cast/sessions` | `api/cast/sessions.ts` |
-| `POST /api/health` | `api/health.ts` |
+| `GET /api/cast/evidence` | `api/cast/evidence.ts` |
+| `GET /api/cast/join` | `api/cast/join.ts` |
+| `POST, DELETE /api/cast/sessions` | `api/cast/sessions.ts` |
+| `GET, HEAD /api/health` | `api/health.ts` |
 | `POST /api/stripe/create-checkout-session` | `api/stripe/create-checkout-session.ts` |
 | `POST /api/stripe/create-portal-session` | `api/stripe/create-portal-session.ts` |
 | `POST /api/stripe/webhook` | `api/stripe/webhook.ts` |
@@ -30,10 +51,16 @@ Pricing route conditional in source: `PRICING_PAGE_ENABLED` = false.
 ## Shared API libraries
 
 - `api/_lib/aiUsage.ts`
+- `api/_lib/appOrigin.test.ts`
+- `api/_lib/appOrigin.ts`
 - `api/_lib/billingBackend.ts`
 - `api/_lib/billingSupabase.ts`
 - `api/_lib/castBackend.ts`
+- `api/_lib/httpSecurity.test.ts`
+- `api/_lib/httpSecurity.ts`
 - `api/_lib/stripeClient.ts`
 - `api/_lib/stripeInvoice.ts`
+- `api/_lib/stripeShapes.ts`
 - `api/_lib/verifyAuthToken.ts`
+- `api/_lib/verifySupabaseToken.test.ts`
 - `api/_lib/verifySupabaseToken.ts`

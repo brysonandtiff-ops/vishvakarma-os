@@ -68,8 +68,8 @@ for (const f of appendixFiles) {
   }
 }
 
-// Routes in routes.tsx must appear in appendix A
-const routesSrc = read('src/routes.tsx');
+// Routes in the canonical manifest must appear in appendix A
+const routesSrc = read('src/config/routeManifest.ts');
 const routePaths = [...routesSrc.matchAll(/path:\s*'([^']+)'/g)].map((m) => m[1]);
 const appendixA = fs.existsSync(path.join(APPENDICES, 'A-routes-and-api.md'))
   ? read('docs/handoff/appendices/A-routes-and-api.md')

@@ -21,7 +21,8 @@ Day-1 guide to run Vishvakarma.OS locally and ship your first change.
 ## Setup (10 minutes)
 
 ```bash
-cd vishvakarma-os-live
+git clone https://github.com/brysonandtiff-ops/vishvakarma-os.git
+cd vishvakarma-os
 pnpm install --frozen-lockfile
 cp .env.example .env.local
 pnpm run dev

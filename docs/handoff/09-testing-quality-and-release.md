@@ -48,14 +48,7 @@ Runners: [`scripts/run-e2e-gates.mjs`](../../scripts/run-e2e-gates.mjs), [`scrip
 
 ## CI pipeline
 
-[`.github/workflows/verify.yml`](../../.github/workflows/verify.yml):
-
-1. **verify** — lint, Vercel security, auth gates, Supabase schema/login, launch evidence, contract gates, anchors, unit tests, route smoke, build
-2. **e2e-production-auth** — production Google OAuth (Chromium/Firefox/WebKit)
-3. **e2e** — Playwright matrix
-4. **release-gates** — full `pnpm run release:gates`
-
-Also: [`.github/workflows/e2e.yml`](../../.github/workflows/e2e.yml)
+The [Production Certification workflow](../../.github/workflows/production-certification.yml) runs on pushes and pull requests targeting `main` and supports manual dispatch. See the [verification guide](../developer/CI_CD.md) for its checks and evidence requirements.
 
 PR template: [`.github/PULL_REQUEST_TEMPLATE.md`](../../.github/PULL_REQUEST_TEMPLATE.md)
 

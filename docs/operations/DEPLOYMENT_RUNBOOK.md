@@ -11,7 +11,7 @@ Condensed production deploy flow. Full guide: [release/DEPLOYMENT.md](../release
 ## Pre-deploy checklist
 
 - [ ] Migrations applied: `npx supabase link --project-ref jyocvwipthswfcmvqgqe && npx supabase db push`
-- [ ] Vercel env vars match [VERCEL_ENV.md](../release/VERCEL_ENV.md)
+- [ ] Pages build variables and runtime secrets match the [deployment guide](../release/DEPLOYMENT.md)
 - [ ] `VITE_AUTH_REDIRECT_ORIGIN=https://vishvakarma-os.app`
 - [ ] `APP_URL=https://vishvakarma-os.app`
 - [ ] Stripe webhook endpoint registered for production URL
@@ -29,21 +29,7 @@ pnpm run docs:verify
 
 ## Deploy
 
-### Option A — Git push (recommended)
-
-Push to `main`. Vercel auto-deploys from GitHub integration.
-
-### Option B — CLI
-
-```bash
-pnpm run deploy:vercel
-```
-
-Requires clean git tree; runs `verify:ci` first.
-
-Build: `pnpm run build` → output `dist/` per `vercel.json`.
-
----
+Build the candidate SHA with `pnpm run build`. Verify the Pages preview using the [Cloudflare certification procedure](../release/CLOUDFLARE_PRODUCTION_CERTIFICATION.md). Record the Pages deployment and its source SHA, then repeat the live checks against the canonical domain after promotion.
 
 ## Post-deploy verification
 

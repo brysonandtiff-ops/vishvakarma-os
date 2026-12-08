@@ -13,7 +13,7 @@ This document defines the fail-closed release path for Cloudflare Pages producti
 
 ## Required repository evidence
 
-The `Cloudflare Production Certification` workflow must pass on the exact release commit:
+Install dependencies with `pnpm install --frozen-lockfile` and run `node scripts/deployment/certify-cloudflare-release.mjs` from the release commit. Record the SHA and results alongside the separate GitHub Actions `Production Certification` run. Required evidence includes the following checks.
 
 1. locked dependency install
 2. Cloudflare configuration audit
