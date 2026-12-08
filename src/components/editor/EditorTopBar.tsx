@@ -243,9 +243,9 @@ export default function EditorTopBar({
   const activeMode = MODES.find((m) => m.id === workspaceMode) ?? MODES[0];
 
   return (
-    <header className="vish-editor-topbar-chrome flex items-center gap-1.5 p-1.5 rounded-[10px] bg-[rgba(6,18,33,0.8)] backdrop-blur-xl border border-vish-navy-600/50 shadow-md shrink-0 z-10 w-[calc(100%-12px)] mx-auto mt-1.5" data-testid="editor-top-bar">
-      <div className="flex w-full items-center justify-between">
-        <div className="flex min-w-0 items-center gap-2 justify-self-start">
+    <header className="vish-editor-topbar-chrome vish-editor-workstation-toolbar flex items-center gap-1.5 p-1.5 rounded-[10px] bg-[rgba(6,18,33,0.8)] backdrop-blur-xl border border-vish-navy-600/50 shadow-md shrink-0 z-10 w-[calc(100%-12px)] mx-auto mt-1.5" data-testid="editor-top-bar">
+      <div className="vish-editor-toolbar-row flex w-full items-center justify-between">
+        <div className="vish-editor-toolbar-brand flex min-w-0 items-center gap-2 justify-self-start">
           {onOpenEditorMenu && (
             <IconButton label="Open workspace navigation" onClick={onOpenEditorMenu}>
               <Menu className="h-4 w-4" />
