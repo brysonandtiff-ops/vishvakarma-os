@@ -2,7 +2,8 @@
 
 **Product version:** v1.5.0  
 **Last reviewed:** 2026-07-16  
-**Production URL:** https://vishvakarma-os.app  
+**Official website:** [https://vishvakarmaos.app](https://vishvakarmaos.app)  
+**Hosting:** Cloudflare Pages (`vishvakarma-os`) — custom domain verified active on 2026-12-08.  
 
 Central documentation hub for Vishvakarma.OS — an iPad-first, browser-native architectural workstation with governance, billing, and AI-assisted design tools.
 
@@ -26,10 +27,10 @@ Deep dive: [handoff/03-architecture-and-data-flow.md](./handoff/03-architecture-
 ### Operator / DevOps
 
 1. [operations/README.md](./operations/README.md) — operations portal
-2. [operations/DEPLOYMENT_RUNBOOK.md](./operations/DEPLOYMENT_RUNBOOK.md) — production deploy
+2. [release/CLOUDFLARE_PRODUCTION_CERTIFICATION.md](./release/CLOUDFLARE_PRODUCTION_CERTIFICATION.md) — Cloudflare release gates (use the official domain above; older origin examples require reconciliation)
 3. [operations/INCIDENT_RESPONSE.md](./operations/INCIDENT_RESPONSE.md) — severity and escalation
 4. [release/OPERATOR_CHECKLIST.md](./release/OPERATOR_CHECKLIST.md) — launch gates
-5. [release/VERCEL_ENV.md](./release/VERCEL_ENV.md) — environment matrix
+5. Cloudflare Pages project settings — production environment configuration (do not use retired hosting instructions).
 
 ### End user
 
@@ -86,7 +87,7 @@ Start with [AGENTS.md](../AGENTS.md), then use the handoff documents and reposit
 
 | Document | Description |
 |---|---|
-| [release/DEPLOYMENT.md](./release/DEPLOYMENT.md) | Production deployment |
+| [release/CLOUDFLARE_PRODUCTION_CERTIFICATION.md](./release/CLOUDFLARE_PRODUCTION_CERTIFICATION.md) | Cloudflare release certification; use the official domain above |
 | [release/VERIFY_COMMANDS.md](./release/VERIFY_COMMANDS.md) | Verification command reference |
 | [release/evidence/](./release/evidence/) | SHA-bound launch proof artifacts |
 | [release/evidence/production-closeout-2026-07-16.md](./release/evidence/production-closeout-2026-07-16.md) | Current security closeout evidence |
