@@ -2,8 +2,9 @@
 
 **Product version:** v1.5.0  
 **Last reviewed:** 2026-07-16  
-**Official website:** [https://vishvakarmaos.app](https://vishvakarmaos.app)  
-**Hosting:** Cloudflare Pages (`vishvakarma-os`) — custom domain verified active on 2026-12-08.  
+**Official website:** [https://vishvakarmaos.app](https://vishvakarmaos.app)
+
+**Hosting:** Cloudflare Pages (`vishvakarma-os`) — custom domain verified active on 2026-12-08.
 
 Central documentation hub for Vishvakarma.OS — an iPad-first, browser-native architectural workstation with governance, billing, and AI-assisted design tools.
 
