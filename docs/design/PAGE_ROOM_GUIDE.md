@@ -312,7 +312,9 @@ Filter or scroll the log to investigate who changed what and when. Use during re
 
 **Route:** `/optimization`
 
-![Design Battle — optimization engine](./page-references/governance/32-optimization.png)
+![Archived Design Battle empty-state screenshot](../release/evidence/screenshots/10-optimization-empty.png)
+
+_Archived release capture; the missing June page-reference screenshot has not been recreated._
 
 **What it does**  
 AI-driven **Design Battle** — generates five strategy-driven floor-plan candidates, scores them across cost/light/compliance dimensions, and helps you pick a winner to promote into the editor.
