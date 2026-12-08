@@ -26,7 +26,9 @@ All application code, documentation, migrations, and development commands live a
 
 - **Documentation hub:** [docs/README.md](docs/README.md)
 - **Valuation / due diligence:** [docs/handoff/HANDOFF.md](docs/handoff/HANDOFF.md)
-- **Canonical production target:** https://vishvakarma-os.app
+- **Official website:** [https://vishvakarmaos.app](https://vishvakarmaos.app)
+- **Active hosting:** Cloudflare Pages (`vishvakarma-os`), with `www.vishvakarmaos.app` also configured and active.
+- **Hosting and domain verification (8 December 2026):** the Cloudflare custom-domain status is active. This does not certify the latest application build. Use the official website above for all public links.
 - **Deployment truth:** verify the current Cloudflare deployment and exact source SHA before describing the current build as live or certified.
 
 ## Local development
