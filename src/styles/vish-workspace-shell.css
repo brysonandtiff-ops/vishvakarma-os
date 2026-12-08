@@ -88,3 +88,35 @@
   background: hsl(var(--primary) / 0.1);
   color: hsl(var(--ws-text));
 }
+
+/* Command bar: keep the action buttons usable while the route strip scrolls.
+ * Never shrink icon controls to fit the complete list of workspace routes. */
+.vish-command-bar .vish-command-leading {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.vish-command-bar .vish-command-navigation {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.vish-command-bar .vish-command-navigation > a {
+  flex: 0 0 auto;
+}
+
+.vish-command-bar .vish-command-actions {
+  flex: 0 0 auto;
+}
+
+.vish-command-bar .vish-command-action {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+}

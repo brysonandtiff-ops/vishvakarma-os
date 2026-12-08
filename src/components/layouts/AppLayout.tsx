@@ -47,7 +47,7 @@ function accountInitials(label: string): string {
 function TopNavItem({ item, isActive, onClick }: { item: RouteNavItem; isActive: boolean; onClick?: () => void }) {
   const Icon = item.icon;
   return (
-    <Link to={item.path} onClick={onClick} aria-label={item.name} className={`relative group flex items-center gap-2 h-full px-4 transition-colors ${isActive ? 'vish-shell-nav-active' : ''}`}>
+    <Link to={item.path} onClick={onClick} aria-label={item.name} className={`relative group flex shrink-0 items-center gap-2 h-full whitespace-nowrap px-4 transition-colors ${isActive ? 'vish-shell-nav-active' : ''}`}>
       <div className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-wider ${isActive ? 'text-white' : 'text-vish-text-300 group-hover:text-vish-text-100'}`}>
         <Icon className={`w-3.5 h-3.5 ${isActive ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'}`} />
         <span>{item.name}</span>
@@ -73,34 +73,34 @@ function TopCommandBar({ onNavigate, mobileOpen, onMobileOpenChange }: { onNavig
   };
 
   return (
-    <VishToolbar variant="workstation" className="vish-editor-topbar-chrome h-14 w-full rounded-none border-x-0 border-t-0 px-4 shrink-0 flex items-center justify-between z-50 rounded-b-none">
-      <div className="flex items-center gap-6 h-full">
+    <VishToolbar variant="workstation" data-testid="workspace-command-bar" className="vish-command-bar vish-editor-topbar-chrome h-14 w-full rounded-none border-x-0 border-t-0 px-2 sm:px-4 shrink-0 flex items-center justify-between z-50 rounded-b-none">
+      <div className="vish-command-leading flex min-w-0 flex-1 items-center gap-2 sm:gap-3 h-full">
         {/* Brand */}
-        <div className="vish-shell-brand flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg overflow-hidden border border-vish-gold-500/30 shadow-[0_0_10px_rgba(201,138,46,0.2)]">
+        <div className="vish-shell-brand flex shrink-0 items-center gap-2">
+          <div className="w-8 h-8 shrink-0 rounded-lg overflow-hidden border border-vish-gold-500/30 shadow-[0_0_10px_rgba(201,138,46,0.2)]">
             {/* official user-supplied logo */}
             <img src={OFFICIAL_LOGO_SRC} alt="Vishvakarma.OS" className="w-full h-full object-cover" />
           </div>
-          <div className="flex flex-col hidden sm:flex">
+          <div className="hidden flex-col lg:flex">
             <span className="text-[10px] font-bold tracking-[0.25em] text-vish-gold-500 uppercase leading-tight">Vishvakarma.OS</span>
             <span className="text-[9px] text-vish-text-400 uppercase tracking-widest leading-tight">Command Centre</span>
           </div>
         </div>
 
         {/* Primary Navigation */}
-        <div className="vish-workspace-sidebar hidden tablet:flex lg:flex items-center h-full">
+        <div data-testid="workspace-route-strip" className="vish-command-navigation vish-workspace-sidebar hidden min-w-0 tablet:flex lg:flex items-center h-full">
           {WORKSPACE_NAV.map((item) => (
             <TopNavItem key={item.path} item={item} isActive={location.pathname === item.path} onClick={onNavigate} />
           ))}
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="vish-command-actions flex shrink-0 items-center gap-1 sm:gap-2">
         {/* Cloud Sync Status */}
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <div className="flex items-center gap-1.5 text-vish-text-300">
+              <div className="hidden shrink-0 items-center gap-1.5 text-vish-text-300 lg:flex">
                 <Cloud className="w-4 h-4 text-emerald-400" />
                 <span className="text-[10px] uppercase tracking-wider hidden sm:inline-block">Sync</span>
               </div>
@@ -110,7 +110,7 @@ function TopCommandBar({ onNavigate, mobileOpen, onMobileOpenChange }: { onNavig
         </TooltipProvider>
 
         {/* Search */}
-        <button type="button" onClick={openCommandPalette} aria-label="Open command palette" className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-vish-navy-700/50 text-vish-text-300 transition-colors">
+        <button type="button" onClick={openCommandPalette} aria-label="Open command palette" className="vish-command-action flex shrink-0 items-center justify-center rounded-md hover:bg-vish-navy-700/50 text-vish-text-300 transition-colors">
           <Search className="w-4 h-4" />
         </button>
 
@@ -119,8 +119,10 @@ function TopCommandBar({ onNavigate, mobileOpen, onMobileOpenChange }: { onNavig
           <Tooltip>
             <TooltipTrigger asChild>
               <button
+                type="button"
                 onClick={handleSignOut}
-                className="flex items-center justify-center w-8 h-8 rounded-md bg-vish-navy-800 border border-vish-navy-600 text-xs font-bold text-vish-text-100 hover:border-vish-blue-500 hover:shadow-[0_0_10px_rgba(42,167,255,0.2)] transition-all"
+                aria-label={`End session (${accountLabel})`}
+                className="vish-command-action flex shrink-0 items-center justify-center rounded-md bg-vish-navy-800 border border-vish-navy-600 text-xs font-bold text-vish-text-100 hover:border-vish-blue-500 hover:shadow-[0_0_10px_rgba(42,167,255,0.2)] transition-all"
               >
                 {accountInitials(accountLabel)}
               </button>
@@ -134,7 +136,7 @@ function TopCommandBar({ onNavigate, mobileOpen, onMobileOpenChange }: { onNavig
         {/* Mobile menu trigger */}
         <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Open navigation" className="tablet:hidden lg:hidden text-vish-text-100">
+            <Button variant="ghost" size="icon" aria-label="Open navigation" className="vish-command-action tablet:hidden lg:hidden shrink-0 text-vish-text-100">
               <Menu className="w-5 h-5" />
             </Button>
           </SheetTrigger>

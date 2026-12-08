@@ -100,6 +100,19 @@ test.describe('full real-customer device audit', () => {
         await button.click({ force: true });
       }
       await expect(page.getByRole('button', { name: /export json/i })).toBeVisible();
+      const commandBar = page.getByTestId('workspace-command-bar');
+      const names = [/open command palette/i, /end session/i];
+      if (!(await commandBar.getByTestId('workspace-route-strip').isVisible())) {
+        names.push(/open navigation/i);
+      }
+      for (const name of names) {
+        const action = commandBar.getByRole('button', { name });
+        await expect(action).toBeVisible();
+        await expect(action).toBeInViewport({ ratio: 1 });
+        const box = await action.boundingBox();
+        expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      }
       await assertNoHorizontalOverflow(page);
       await assertTouchTargets(page, ['button', 'a.touch-target'], 44);
     });
