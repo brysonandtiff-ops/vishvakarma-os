@@ -67,3 +67,6 @@ dist/
 coverage/
 playwright-report/
 test-results/
+
+# Private local operator handoff (never commit credentials or recovery details).
+/docs/handoff/OPERATOR_ANNEX.md

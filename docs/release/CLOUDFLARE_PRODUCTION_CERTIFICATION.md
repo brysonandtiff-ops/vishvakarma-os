@@ -4,7 +4,8 @@ This document defines the fail-closed release path for Cloudflare Pages producti
 
 ## Canonical architecture
 
-- Production application: `https://vishvakarma-os.app`
+- Official production domain (Cloudflare custom-domain status verified active on 2026-12-08): `https://vishvakarmaos.app`
+- Runtime origin constants, auth redirects and billing return URLs still require reconciliation and exact-build verification before a new release.
 - Cloudflare Pages project: `vishvakarma-os`
 - Static output: `dist/`
 - Dynamic API surface: `functions/api/[[path]].ts`

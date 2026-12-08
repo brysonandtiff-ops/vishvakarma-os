@@ -48,14 +48,12 @@ Runners: [`scripts/run-e2e-gates.mjs`](../../scripts/run-e2e-gates.mjs), [`scrip
 
 ## CI pipeline
 
-[`.github/workflows/verify.yml`](../../.github/workflows/verify.yml):
+[`.github/workflows/production-certification.yml`](../../.github/workflows/production-certification.yml) is the current hosted certification workflow.
 
-1. **verify** — lint, Vercel security, auth gates, Supabase schema/login, launch evidence, contract gates, anchors, unit tests, route smoke, build
-2. **e2e-production-auth** — production Google OAuth (Chromium/Firefox/WebKit)
-3. **e2e** — Playwright matrix
-4. **release-gates** — full `pnpm run release:gates`
+1. **Supabase Auth platform hardening** — requires the management credential, verifies leaked-password protection and TOTP policy.
+2. **Cross-browser and strict release certification** — verifies the exact checkout, installs locked dependencies and browser runtimes, runs the browser matrix, accessibility and editor performance checks, production auth verification, and strict release and launch-evidence gates.
 
-Also: [`.github/workflows/e2e.yml`](../../.github/workflows/e2e.yml)
+The existence of the workflow does not establish a passing release. Consult the current candidate's actual check results.
 
 PR template: [`.github/PULL_REQUEST_TEMPLATE.md`](../../.github/PULL_REQUEST_TEMPLATE.md)
 
