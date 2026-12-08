@@ -43,7 +43,7 @@ async function assertGovernancePage(
 
 async function assertRoomPage(page: import('@playwright/test').Page) {
   await page.goto('/3d-room', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Market-class 3D Room', { exact: true })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId('three-d-room-page').getByText('3D Room', { exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible({ timeout: 60_000 });
   await assertNoHorizontalOverflow(page);
 }

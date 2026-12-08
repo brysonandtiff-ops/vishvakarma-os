@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 import { Eye, EyeOff, Magnet, Minus, Plus } from 'lucide-react';
-import { APP_VERSION } from '@/config/appVersion';
-import { resolveEditorMantraChip } from '@/editor/editorMantras';
 import { STATUS_TOOL_HINTS, TOUCH_POINTER_MODALITY_HINT, TOUCH_STATUS_HINTS, TOOL_META } from '@/editor/toolMeta';
 import { useCoarsePointer } from '@/hooks/useCoarsePointer';
 import { useReliablePress } from '@/hooks/useReliablePress';
@@ -39,7 +37,6 @@ function StatusActionButton({
 
 export default function StatusBar({
   currentTool,
-  workspaceMode = 'draft',
   wallCount,
   openingCount,
   mousePos,
@@ -69,49 +66,21 @@ export default function StatusBar({
   const ToolIcon = meta?.icon;
   const hint = isCoarsePointer ? TOUCH_STATUS_HINTS[currentTool] : STATUS_TOOL_HINTS[currentTool];
   const coarseHintTitle = isCoarsePointer ? `${hint} — ${TOUCH_POINTER_MODALITY_HINT}` : hint;
-  const mantraChip = resolveEditorMantraChip(workspaceMode);
-  const showTouchZoom = isCoarsePointer && onZoomIn && onZoomOut;
-
   return (
-    <div className="ws-status-bar">
-      <div className="ws-status-item active min-w-0 max-w-[min(28rem,42vw)]">
-        {ToolIcon && <ToolIcon className="h-3 w-3 shrink-0" aria-hidden />}
-        <span className="truncate" title={coarseHintTitle}>
-          {hint}
-          {isCoarsePointer && (
-            <span className="hidden text-ws-text-dim sm:inline"> · {TOUCH_POINTER_MODALITY_HINT}</span>
-          )}
-        </span>
+    <div className="ws-status-bar" role="group" aria-label="Drawing controls and measurements">
+      <div className="flex shrink-0 items-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-2 py-1 text-primary" title={coarseHintTitle}>
+        {ToolIcon && <ToolIcon className="h-4 w-4" aria-hidden />}
+        <strong>{meta.label}</strong>
       </div>
-      <div className="ws-status-divider" />
-      <div className="ws-status-item shrink-0">
-        <span>X</span><span className="text-ws-text">{mousePos.x.toFixed(0)}</span>
-        <span className="mx-0.5">·</span>
-        <span>Y</span><span className="text-ws-text">{mousePos.y.toFixed(0)}</span>
-      </div>
-      <div className="ws-status-divider" />
-      <div className="ws-status-item shrink-0">
-        <span>Walls:</span><span className="text-ws-text">{wallCount}</span>
-        <span className="mx-0.5">·</span>
-        <span>Openings:</span><span className="text-ws-text">{openingCount}</span>
-      </div>
+      <span className="hidden min-w-0 truncate lg:block" title={coarseHintTitle}>{hint}</span>
       <div className="ws-status-divider" />
       {canvasZoom !== undefined && (
         <>
-          <div className="ws-status-item shrink-0">
-            <span>Zoom</span>
-            <span className="text-ws-text">{Math.round(canvasZoom * 100)}%</span>
+          <div role="group" aria-label="Canvas zoom" className="flex shrink-0 items-center rounded-md border border-ws-border bg-ws-canvas px-1">
+            {onZoomOut && <StatusActionButton label="Zoom out" onPress={onZoomOut}><Minus className="h-4 w-4" aria-hidden /></StatusActionButton>}
+            <span className="min-w-[5ch] text-center font-mono tabular-nums text-ws-text">{Math.round(canvasZoom * 100)}%</span>
+            {onZoomIn && <StatusActionButton label="Zoom in" onPress={onZoomIn}><Plus className="h-4 w-4" aria-hidden /></StatusActionButton>}
           </div>
-          {showTouchZoom && (
-            <StatusActionButton label="Zoom out" onPress={onZoomOut}>
-              <Minus className="h-3 w-3" aria-hidden />
-            </StatusActionButton>
-          )}
-          {showTouchZoom && (
-            <StatusActionButton label="Zoom in" onPress={onZoomIn}>
-              <Plus className="h-3 w-3" aria-hidden />
-            </StatusActionButton>
-          )}
           <div className="ws-status-divider" />
         </>
       )}
@@ -129,17 +98,25 @@ export default function StatusBar({
         {dimensionVisibility ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
         <span>{dimensionVisibility ? 'Dims ON' : 'Dims OFF'}</span>
       </StatusActionButton>
+      <div className="ws-status-item shrink-0">
+        <span>X</span><span className="text-ws-text">{mousePos.x.toFixed(0)}</span>
+        <span className="mx-0.5">·</span>
+        <span>Y</span><span className="text-ws-text">{mousePos.y.toFixed(0)}</span>
+      </div>
+      <div className="ws-status-divider" />
+      <div className="ws-status-item shrink-0">
+        <span>Walls:</span><span className="text-ws-text">{wallCount}</span>
+        <span className="mx-0.5">·</span>
+        <span>Openings:</span><span className="text-ws-text">{openingCount}</span>
+      </div>
+      <div className="ws-status-divider" />
       <div className="ml-auto flex items-center gap-2">
         {isCoarsePointer && <EditorMantraToggle />}
-        {onResetViewport && canvasZoom !== undefined && canvasZoom !== 1 && (
+        {onResetViewport && canvasZoom !== undefined && (
           <StatusActionButton label="Reset canvas view" onPress={onResetViewport}>
             Reset view
           </StatusActionButton>
         )}
-        <div className="ws-status-item shrink-0">
-          <span className="font-devanagari hidden text-[9px] text-primary/60 md:inline">{mantraChip} · </span>
-          <span>Vishvakarma.OS {APP_VERSION}</span>
-        </div>
       </div>
     </div>
   );
