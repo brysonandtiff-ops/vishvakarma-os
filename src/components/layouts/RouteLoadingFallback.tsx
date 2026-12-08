@@ -7,7 +7,7 @@ interface RouteLoadingFallbackProps {
 }
 
 function SkeletonBar({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-md bg-muted/60', className)} aria-hidden="true" />;
+  return <div className={cn('motion-safe:animate-pulse rounded-md bg-muted/60', className)} aria-hidden="true" />;
 }
 
 export function RouteLoadingFallback({ variant = 'workspace' }: RouteLoadingFallbackProps) {
@@ -17,7 +17,7 @@ export function RouteLoadingFallback({ variant = 'workspace' }: RouteLoadingFall
         <SkeletonBar className="h-10 w-10 rounded-2xl" />
         <SkeletonBar className="h-4 w-48" />
         <SkeletonBar className="h-3 w-64 max-w-full" />
-        <p className="sr-only">Loading page…</p>
+        <p role="status" className="sr-only">Loading page…</p>
       </div>
     );
   }
@@ -32,7 +32,7 @@ export function RouteLoadingFallback({ variant = 'workspace' }: RouteLoadingFall
           <SkeletonBar className="hidden w-72 shrink-0 tablet:block" />
         </div>
         <SkeletonBar className="h-8 w-full shrink-0 rounded-none bg-ws-statusbar/40" />
-        <p className="sr-only">Loading editor…</p>
+        <p role="status" className="sr-only">Loading editor…</p>
       </div>
     );
   }
@@ -58,7 +58,7 @@ export function RouteLoadingFallback({ variant = 'workspace' }: RouteLoadingFall
         <SkeletonBar className={cn(isGovernance ? 'h-40' : 'h-32')} />
         <SkeletonBar className={cn(isGovernance ? 'h-40' : 'h-32', !isGovernance && 'hidden sm:block')} />
       </div>
-      <p className="sr-only">Loading workspace…</p>
+      <p role="status" className="sr-only">Loading workspace…</p>
     </div>
   );
 }
