@@ -39,6 +39,8 @@ const LiteEditorPage = lazyStyledPage(() => import('@/pages/LiteEditorPage'), lo
 const ProjectsPage = lazyStyledPage(() => import('@/pages/ProjectsPage'), loadWorkspaceStyles);
 const ProfilePage = lazyStyledPage(() => import('@/pages/ProfilePage'), loadWorkspaceStyles);
 const LandingPage = lazyStyledPage(() => import('@/pages/LandingPage'), loadMarketingStyles);
+const TermsPage = lazyStyledPage(() => import('@/pages/TermsPage'), loadMarketingStyles);
+const PrivacyPage = lazyStyledPage(() => import('@/pages/PrivacyPage'), loadMarketingStyles);
 const FeaturesPage = lazyStyledPage(() => import('@/pages/FeaturesPage'), loadMarketingStyles);
 const PricingPage = lazyStyledPage(() => import('@/pages/PricingPage'), loadMarketingStyles);
 const ResetPasswordPage = lazyStyledPage(() => import('@/pages/ResetPasswordPage'), loadAuthStyles);
@@ -67,7 +69,7 @@ function withBoundary(
   variant: React.ComponentProps<typeof RouteLoadingFallback>['variant'],
 ) {
   return (
-    <AppErrorBoundary title={title}>
+    <AppErrorBoundary key={title} title={title}>
       {withSuspense(element, variant)}
     </AppErrorBoundary>
   );
@@ -78,6 +80,8 @@ export function AppRoutes() {
     <Routes>
       <Route element={<MarketingLayout />}>
         <Route path="/" element={withBoundary(<LandingPage />, 'Home screen', 'marketing')} />
+        <Route path="/terms" element={withBoundary(<TermsPage />, 'Terms of service', 'marketing')} />
+        <Route path="/privacy" element={withBoundary(<PrivacyPage />, 'Privacy policy', 'marketing')} />
         <Route path="/features" element={withBoundary(<FeaturesPage />, 'Features screen', 'marketing')} />
         {PRICING_PAGE_ENABLED && (
           <Route path="/pricing" element={withBoundary(<PricingPage />, 'Pricing screen', 'marketing')} />
@@ -117,7 +121,7 @@ export function AppRoutes() {
         </Route>
       </Route>
 
-      <Route path="*" element={<AuthAwareNotFound />} />
+      <Route path="*" element={withBoundary(<AuthAwareNotFound />, 'Page not found', 'marketing')} />
     </Routes>
   );
 }

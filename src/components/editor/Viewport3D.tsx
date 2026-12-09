@@ -732,19 +732,48 @@ function Lighting({ lighting, mode }: { lighting: LightingConfig; mode: Atmosphe
   );
 }
 
-function TouchWalkRig({ moveRef }: { moveRef: MutableRefObject<{ x: number; z: number }> }) {
-  const { camera } = useThree();
+function WalkRig({ moveRef, keyboard = false }: { moveRef: MutableRefObject<{ x: number; z: number }>; keyboard?: boolean }) {
+  const { camera, gl } = useThree();
+  const forward = useMemo(() => new THREE.Vector3(), []);
+  const right = useMemo(() => new THREE.Vector3(), []);
+  useEffect(() => {
+    if (!keyboard) return;
+    const held = new Set<string>();
+    const clear = () => {
+      held.clear();
+      moveRef.current = { x: 0, z: 0 };
+    };
+    const update = (event: KeyboardEvent) => {
+      if (!document.pointerLockElement?.contains(gl.domElement) || !['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) return;
+      if (event.type === 'keydown') held.add(event.code);
+      else held.delete(event.code);
+      moveRef.current = {
+        x: Number(held.has('KeyD')) - Number(held.has('KeyA')),
+        z: Number(held.has('KeyW')) - Number(held.has('KeyS')),
+      };
+    };
+    window.addEventListener('keydown', update);
+    window.addEventListener('keyup', update);
+    window.addEventListener('blur', clear);
+    document.addEventListener('pointerlockchange', clear);
+    return () => {
+      clear();
+      window.removeEventListener('keydown', update);
+      window.removeEventListener('keyup', update);
+      window.removeEventListener('blur', clear);
+      document.removeEventListener('pointerlockchange', clear);
+    };
+  }, [gl, keyboard, moveRef]);
 
   useFrame((_, delta) => {
     const { x, z } = moveRef.current;
     if (x === 0 && z === 0) return;
-    const forward = new THREE.Vector3();
     camera.getWorldDirection(forward);
     forward.y = 0;
     forward.normalize();
-    const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
-    const motion = forward.multiplyScalar(-z).add(right.multiplyScalar(x));
-    camera.position.add(motion.multiplyScalar(2.8 * delta));
+    right.set(-forward.z, 0, forward.x);
+    const motion = forward.multiplyScalar(z).addScaledVector(right, x).normalize();
+    camera.position.add(motion.multiplyScalar(2.8 * Math.min(delta, 0.1)));
   });
 
   return null;
@@ -1100,6 +1129,7 @@ export default function Viewport3D({
         >
           <Canvas
             key={canvasGeneration}
+            className={walkMode ? 'vish-walk-canvas' : undefined}
             frameloop={walkMode ? 'always' : 'demand'}
             shadows={effectiveAtmosphereMode !== 'standard'}
             dpr={atmosphereConfig.dpr}
@@ -1138,10 +1168,13 @@ export default function Viewport3D({
                   target={[sceneOrigin.cx / 100, 1.6, sceneOrigin.cy / 100]}
                   touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY }}
                 />
-                <TouchWalkRig moveRef={touchMoveRef} />
+                <WalkRig moveRef={touchMoveRef} />
               </>
             ) : walkMode && !isCoarsePointer ? (
-              <PointerLockControls selector="#vish-3d-walk-hint" />
+              <>
+                <PointerLockControls selector="#vish-3d-walk-hint, .vish-walk-canvas canvas" />
+                <WalkRig moveRef={touchMoveRef} keyboard />
+              </>
             ) : (
               <OrbitControls
                 enableDamping
@@ -1218,7 +1251,7 @@ export default function Viewport3D({
             id="vish-3d-walk-hint"
             className="absolute bottom-3 left-3 rounded-lg border border-vish-navy-600/50 bg-vish-navy-950/60 px-3 py-1.5 text-[10px] uppercase tracking-wider text-vish-blue-400 backdrop-blur-xl shadow-lg"
           >
-            {isCoarsePointer ? 'Drag to look · use pad to move' : 'Click canvas to enter walk · Esc to exit'}
+            {isCoarsePointer ? 'Drag to look · use pad to move' : 'Click canvas to enter walk · WASD to move · Esc to exit'}
             <span className="font-devanagari ml-2 text-vish-gold/70">· {WALK_MODE_MANTRA}</span>
           </p>
         )}
@@ -1230,9 +1263,11 @@ export default function Viewport3D({
             <span />
             <button
               type="button"
+              aria-label="Move forward"
               data-testid="vish-3d-walk-up"
               className="touch-target rounded-lg bg-vish-navy-800/50 hover:bg-vish-navy-700 px-3 py-2 text-xs text-vish-blue-400 border border-vish-navy-700/50"
               onPointerDown={() => setTouchMove(0, 1)}
+              onPointerCancel={() => setTouchMove(0, 0)}
               onPointerUp={() => setTouchMove(0, 0)}
               onPointerLeave={() => setTouchMove(0, 0)}
             >
@@ -1241,9 +1276,11 @@ export default function Viewport3D({
             <span />
             <button
               type="button"
+              aria-label="Move left"
               data-testid="vish-3d-walk-left"
               className="touch-target rounded-lg bg-vish-navy-800/50 hover:bg-vish-navy-700 px-3 py-2 text-xs text-vish-blue-400 border border-vish-navy-700/50"
               onPointerDown={() => setTouchMove(-1, 0)}
+              onPointerCancel={() => setTouchMove(0, 0)}
               onPointerUp={() => setTouchMove(0, 0)}
               onPointerLeave={() => setTouchMove(0, 0)}
             >
@@ -1251,9 +1288,11 @@ export default function Viewport3D({
             </button>
             <button
               type="button"
+              aria-label="Move backward"
               data-testid="vish-3d-walk-down"
               className="touch-target rounded-lg bg-vish-navy-800/50 hover:bg-vish-navy-700 px-3 py-2 text-xs text-vish-blue-400 border border-vish-navy-700/50"
               onPointerDown={() => setTouchMove(0, -1)}
+              onPointerCancel={() => setTouchMove(0, 0)}
               onPointerUp={() => setTouchMove(0, 0)}
               onPointerLeave={() => setTouchMove(0, 0)}
             >
@@ -1261,9 +1300,11 @@ export default function Viewport3D({
             </button>
             <button
               type="button"
+              aria-label="Move right"
               data-testid="vish-3d-walk-right"
               className="touch-target rounded-lg bg-vish-navy-800/50 hover:bg-vish-navy-700 px-3 py-2 text-xs text-vish-blue-400 border border-vish-navy-700/50"
               onPointerDown={() => setTouchMove(1, 0)}
+              onPointerCancel={() => setTouchMove(0, 0)}
               onPointerUp={() => setTouchMove(0, 0)}
               onPointerLeave={() => setTouchMove(0, 0)}
             >
