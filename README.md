@@ -9,7 +9,7 @@ All application code, documentation, migrations, and development commands live a
 - **Documentation hub:** [docs/README.md](docs/README.md)
 - **Valuation / due diligence:** [docs/handoff/HANDOFF.md](docs/handoff/HANDOFF.md)
 - **Canonical production target:** https://vishvakarma-os.app
-- **Deployment truth:** verify the current Cloudflare deployment and exact source SHA before describing the current build as live or certified.
+- **Deployment truth:** confirm which host is serving https://vishvakarma-os.app and record that exact source SHA before calling a build live or certified. [Current production architecture](docs/CURRENT_PRODUCTION_ARCHITECTURE.md) (13 June 2026) names that domain as the canonical origin and https://vishvakarma-os.vercel.app as a fallback alias. [The deployment runbook](docs/operations/DEPLOYMENT_RUNBOOK.md) and [Cloudflare Pages certification](docs/release/CLOUDFLARE_PRODUCTION_CERTIFICATION.md) still describe a Pages path. The repository contains both `vercel.json` and `wrangler.jsonc`. Those documents disagree, so neither host is assumed from this README.
 
 ## Local development
 
