@@ -68,30 +68,37 @@ for (const f of appendixFiles) {
   }
 }
 
-// Routes in routes.tsx must appear in appendix A
-const routesSrc = read('src/routes.tsx');
+// Compare complete rows so stale methods, commands, and removed entries fail verification.
+function checkRows(label, expected, actual) {
+  const missing = new Set(expected);
+  for (const row of actual) {
+    if (!missing.delete(row)) fail(`${label}: unexpected or duplicate row ${row}`);
+  }
+  for (const row of missing) fail(`${label}: missing row ${row}`);
+}
+
+const routesSrc = read('src/config/routeManifest.ts');
 const routePaths = [...routesSrc.matchAll(/path:\s*'([^']+)'/g)].map((m) => m[1]);
 const appendixA = fs.existsSync(path.join(APPENDICES, 'A-routes-and-api.md'))
   ? read('docs/handoff/appendices/A-routes-and-api.md')
   : '';
+if (!routePaths.length) fail('No routes found in the route manifest');
+checkRows('Client routes', routePaths,
+  Array.from(appendixA.matchAll(/^\| [^|]+ \| `(\/[^`\r\n]*)` \|/gm), (m) => m[1]));
 
-for (const p of routePaths) {
-  if (!appendixA.includes(`\`${p}\``)) {
-    fail(`Route ${p} missing from appendix A`);
-  }
-}
+const policy = Object.entries(JSON.parse(read('api/endpoint-policy.json')));
+const apiRows = policy.map(([file, { methods }]) =>
+  `| \`${methods.join(', ')} /api/${file.replace(/\.ts$/, '')}\` | \`api/${file}\` |`);
+const dataRows = (markdown) => markdown.split(/\r?\n/).filter((line) => line.startsWith('| `'));
+checkRows('API inventory', apiRows, dataRows(appendixA));
 
-// npm scripts in package.json must appear in appendix C
 const pkg = JSON.parse(read('package.json'));
 const appendixC = fs.existsSync(path.join(APPENDICES, 'C-npm-scripts.md'))
   ? read('docs/handoff/appendices/C-npm-scripts.md')
   : '';
-
-for (const name of Object.keys(pkg.scripts)) {
-  if (!appendixC.includes(`\`${name}\``)) {
-    fail(`npm script ${name} missing from appendix C`);
-  }
-}
+const scriptRows = Object.entries(pkg.scripts).map(([name, command]) =>
+  `| \`${name}\` | \`${command.replace(/\|/g, '\\|')}\` |`);
+checkRows('npm scripts', scriptRows, dataRows(appendixC));
 
 // Migration tables in appendix D
 const migrationDir = path.join(ROOT, 'supabase/migrations');
@@ -145,8 +152,11 @@ if (fs.existsSync(path.join(APPENDICES, 'MANIFEST.json'))) {
   if (!manifest.gitSha || manifest.gitSha === 'unknown') {
     warn('MANIFEST.json gitSha is unknown (not a git repo?)');
   }
+  if (manifest.counts?.apiHandlers !== policy.length || manifest.counts?.npmScripts !== scriptRows.length) {
+    fail('MANIFEST API or script count differs from repository sources');
+  }
   if (manifest.counts?.routes !== routePaths.length) {
-    warn(`MANIFEST route count (${manifest.counts?.routes}) != parsed routes (${routePaths.length})`);
+    fail(`MANIFEST route count (${manifest.counts?.routes}) != parsed routes (${routePaths.length})`);
   }
 }
 

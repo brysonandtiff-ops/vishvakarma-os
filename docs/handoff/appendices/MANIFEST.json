@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-06-26T11:12:49.851Z",
-  "gitSha": "66f6b86e968c1365ff2c6197c3532a226d033cd9",
+  "generatedAt": "2026-12-08T08:15:03.135Z",
+  "gitSha": "68289d0835db920c7063b6fbbd11d9460912064f",
   "productVersion": "1.5.0",
   "appendices": [
     "A-routes-and-api.md",
@@ -13,12 +13,12 @@
     "H-file-tree.md"
   ],
   "counts": {
-    "routes": 0,
+    "routes": 21,
     "apiHandlers": 9,
-    "npmScripts": 119,
+    "npmScripts": 127,
     "tables": 14,
-    "unitTests": 164,
-    "e2eSpecs": 38,
+    "unitTests": 187,
+    "e2eSpecs": 45,
     "prodDependencies": 72,
     "devDependencies": 27
   }

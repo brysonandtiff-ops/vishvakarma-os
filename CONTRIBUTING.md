@@ -10,7 +10,8 @@ Thank you for contributing. This guide covers setup, expectations, and verificat
 ## Development setup
 
 ```bash
-cd vishvakarma-os-live
+git clone https://github.com/brysonandtiff-ops/vishvakarma-os.git
+cd vishvakarma-os
 pnpm install --frozen-lockfile
 cp .env.example .env.local
 pnpm run dev

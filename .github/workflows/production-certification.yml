@@ -113,6 +113,11 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - name: Verify committed documentation and handoff inventories
+        run: |
+          node scripts/handoff/verify-handoff-completeness.mjs
+          node scripts/docs/verify-documentation.mjs
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 

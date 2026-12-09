@@ -52,34 +52,28 @@ function walkDir(dir, opts = {}) {
 
 function parseRoutes() {
   const src = read('src/routes.tsx');
-  const routes = [];
-  const blockRe =
-    /name:\s*'([^']+)',\s*path:\s*'([^']+)',\s*element:\s*(?:lazyRoute\(<(\w+)\s*\/>\)|<(\w+)\s*\/>),[\s\S]*?access:\s*'(\w+)'(?:\s+as\s+const)?/g;
-  let m;
-  while ((m = blockRe.exec(src)) !== null) {
-    routes.push({ name: m[1], path: m[2], component: m[3] || m[4], access: m[5] });
-  }
-  const pricingFlag = src.includes('PRICING_PAGE_ENABLED');
-  return { routes, pricingFlag };
+  const manifest = read('src/config/routeManifest.ts');
+  const components = new Map(Array.from(
+    src.matchAll(/'([^']+)':\s*lazyRoute\(<(\w+)\s*\/>\)/g),
+    ([, route, component]) => [route, component],
+  ));
+  const entries = manifest.matchAll(/path:\s*'([^']+)',\s*name:\s*'([^']+)',\s*access:\s*'(public|private)'/g);
+  const routes = Array.from(entries, ([, path, name, access]) => {
+    const component = components.get(path);
+    if (!component) throw new Error(`Missing component for ${path}`);
+    return { path, name, access, component };
+  });
+  if (!routes.length || routes.length !== components.size) throw new Error('Route inventory is incomplete');
+  return { routes, pricingFlag: manifest.includes('if (PRICING_PAGE_ENABLED)') };
 }
 
 function parseApiRoutes() {
-  const apiDir = path.join(ROOT, 'api');
-  const handlers = [];
-  function scan(dir, prefix = '') {
-    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, ent.name);
-      if (ent.isDirectory() && ent.name !== '_lib') {
-        scan(full, `${prefix}/${ent.name}`);
-      } else if (ent.name.endsWith('.ts') && !ent.name.startsWith('_')) {
-        const rel = path.relative(ROOT, full).replace(/\\/g, '/');
-        const route = `/api${prefix}/${ent.name.replace(/\.ts$/, '')}`;
-        handlers.push({ route, file: rel });
-      }
-    }
-  }
-  scan(apiDir);
-  return handlers.sort((a, b) => a.route.localeCompare(b.route));
+  const policy = JSON.parse(read('api/endpoint-policy.json'));
+  return Object.entries(policy).map(([filename, entry]) => ({
+    route: '/api/' + filename.replace(/\.ts$/, ''),
+    file: 'api/' + filename,
+    methods: entry.methods.join(', '),
+  }));
 }
 
 function collectEnvVars() {
@@ -204,11 +198,11 @@ for (const r of routes) {
   const notes = r.path === '/pricing' ? 'Flag: `VITE_PRICING_PAGE_ENABLED`' : '';
   a += `| ${r.name} | \`${r.path}\` | ${r.component} | ${r.access} | ${notes} |\n`;
 }
-a += `\nCatch-all \`*\` → \`NotFound\` (see \`src/App.tsx\`).\n\n`;
+a += `\nCatch-all \`*\` → \`AuthAwareNotFound\` (see \`src/AppRoutes.tsx\`).\n\n`;
 a += `Pricing route conditional in source: \`PRICING_PAGE_ENABLED\` = ${pricingFlag}.\n\n`;
 a += `## Serverless API (\`api/\`)\n\n| HTTP path | Handler file |\n|-----------|-------------|\n`;
 for (const h of apiRoutes) {
-  a += `| \`POST ${h.route}\` | \`${h.file}\` |\n`;
+  a += `| \`${h.methods} ${h.route}\` | \`${h.file}\` |\n`;
 }
 a += `\n## Shared API libraries\n\n`;
 for (const f of fs.readdirSync(path.join(ROOT, 'api/_lib')).filter((x) => x.endsWith('.ts')).sort()) {

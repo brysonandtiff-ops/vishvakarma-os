@@ -6,7 +6,7 @@
 
 ## Current policy
 
-GitHub Actions is allow-listed rather than globally enabled. `.github/workflows/production-certification.yml` is the sole approved workflow and runs against every push to `main` plus manual dispatches.
+GitHub Actions is allow-listed rather than globally enabled. `.github/workflows/production-certification.yml` is the sole approved workflow and runs against pushes to `main`, pull requests targeting `main`, and manual dispatches.
 
 The workflow binds results to the exact commit SHA and performs:
 
@@ -17,7 +17,7 @@ The workflow binds results to the exact commit SHA and performs:
 - strict release and launch-evidence gates;
 - evidence artifact upload.
 
-Vercel remains the deployment/build provider. A green Vercel build and a green Production Certification run are both required for a fully production-verified claim.
+Production targets Cloudflare Pages. Record the Pages deployment URL, source SHA, and live verification alongside workflow evidence.
 
 ## Required release ladder
 
@@ -68,7 +68,7 @@ Do not copy a prior PASS verdict onto a newer SHA.
 
 ## Deployment
 
-Production deploys use Vercel. `pnpm run deploy:vercel` runs the local verification path and requires a clean worktree. See [operations/DEPLOYMENT_RUNBOOK.md](../operations/DEPLOYMENT_RUNBOOK.md).
+The Pages project serves the build from `dist/` and routes API requests through Pages Functions. See [operations/DEPLOYMENT_RUNBOOK.md](../operations/DEPLOYMENT_RUNBOOK.md).
 
 ## Key scripts
 
