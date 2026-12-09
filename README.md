@@ -13,7 +13,7 @@ All application code, documentation, migrations, and development commands live a
 
 ## Local development
 
-Use Node.js 20 (see `.nvmrc`) and pnpm 9.15.0. The default branch is `main`.
+Use Node.js 20 or newer below 25 (`.nvmrc` is 20; this studio runs Node 22) and pnpm 9.15.0 through `corepack pnpm`. The image default `pnpm` is 10.33.4 and is the wrong major for this lockfile. The default branch is `main`.
 
 ```bash
 git clone https://github.com/brysonandtiff-ops/vishvakarma-os.git
