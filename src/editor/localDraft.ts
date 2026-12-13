@@ -73,10 +73,13 @@ export function hasMeaningfulDraftContent(payload: LocalDraftPayload) {
 }
 
 export function saveLocalDraft(payload: LocalDraftPayload) {
-  if (!hasStorage()) return false;
-
-  window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(payload));
-  return true;
+  try {
+    if (!hasStorage()) return false;
+    window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(payload));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** Debounced callers use this alias; persists synchronously until worker offload ships. */
@@ -85,12 +88,10 @@ export function scheduleLocalDraftSave(payload: LocalDraftPayload) {
 }
 
 export function readLocalDraft(): LocalDraftPayload | null {
-  if (!hasStorage()) return null;
-
-  const raw = window.localStorage.getItem(LOCAL_DRAFT_KEY);
-  if (!raw) return null;
-
   try {
+    if (!hasStorage()) return null;
+    const raw = window.localStorage.getItem(LOCAL_DRAFT_KEY);
+    if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<LocalDraftPayload>;
     if (parsed.version !== LOCAL_DRAFT_VERSION) return null;
     if (!parsed.manifest || !Array.isArray(parsed.manifest.walls) || !Array.isArray(parsed.manifest.openings)) {
@@ -108,6 +109,9 @@ export function readLocalDraft(): LocalDraftPayload | null {
 }
 
 export function clearLocalDraft() {
-  if (!hasStorage()) return;
-  window.localStorage.removeItem(LOCAL_DRAFT_KEY);
+  try {
+    if (hasStorage()) window.localStorage.removeItem(LOCAL_DRAFT_KEY);
+  } catch {
+    // Storage may be blocked for this browsing session.
+  }
 }

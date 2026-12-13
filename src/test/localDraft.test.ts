@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   buildDraftPayload,
   clearLocalDraft,
@@ -80,6 +80,32 @@ describe('local draft recovery', () => {
     expect(recovered?.manifest.walls[0]?.id).toBe('wall-1');
     expect(recovered?.manifest.openings[0]?.id).toBe('door-1');
     expect(recovered?.manifest.snapToGrid).toBe(false);
+  });
+
+  it('keeps the previous snapshot when a replacement exceeds quota', () => {
+    const draft = buildDraftPayload({ projectName: 'Saved', lighting, walls, openings, snapEnabled: true });
+    expect(saveLocalDraft(draft)).toBe(true);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage full', 'QuotaExceededError');
+    });
+    try {
+      expect(saveLocalDraft({ ...draft, projectName: 'New' })).toBe(false);
+      expect(readLocalDraft()?.projectName).toBe('Saved');
+    } finally {
+      write.mockRestore();
+    }
+  });
+
+  it('allows sample recovery when browser storage access is denied', () => {
+    const storage = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Access denied', 'SecurityError');
+    });
+    try {
+      expect(readLocalDraft()).toBeNull();
+      expect(() => clearLocalDraft()).not.toThrow();
+    } finally {
+      storage.mockRestore();
+    }
   });
 
   it('ignores corrupt local draft payloads instead of crashing recovery', () => {
