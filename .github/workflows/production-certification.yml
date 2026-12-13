@@ -117,7 +117,7 @@ jobs:
     timeout-minutes: 120
     env:
       PLAYWRIGHT_BROWSERS: all
-      PRODUCTION_AUTH_URL: https://vishvakarma-os.app/auth
+      PRODUCTION_AUTH_URL: https://vishvakarmaos.app/auth
     steps:
       - name: Checkout pull request head
         if: github.event_name == 'pull_request'

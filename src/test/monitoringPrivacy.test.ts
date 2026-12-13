@@ -10,9 +10,9 @@ describe('monitoring privacy', () => {
   it('removes query parameters and hashes from captured URLs', () => {
     expect(
       redactMonitoringUrl(
-        'https://vishvakarma-os.app/auth?code=oauth-secret&state=abc#access_token=secret',
+        'https://vishvakarmaos.app/auth?code=oauth-secret&state=abc#access_token=secret',
       ),
-    ).toBe('https://vishvakarma-os.app/auth');
+    ).toBe('https://vishvakarmaos.app/auth');
   });
 
   it('redacts sensitive keys and credential-shaped values', () => {

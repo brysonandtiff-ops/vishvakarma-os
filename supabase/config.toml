@@ -20,11 +20,11 @@ port = 54323
 
 [auth]
 enabled = true
-site_url = "https://vishvakarma-os.app"
+site_url = "https://vishvakarmaos.app"
 additional_redirect_urls = [
-  "https://vishvakarma-os.app/auth",
-  "https://vishvakarma-os.app/editor",
-  "https://vishvakarma-os.app/**",
+  "https://vishvakarmaos.app/auth",
+  "https://vishvakarmaos.app/editor",
+  "https://vishvakarmaos.app/**",
   "https://vishvakarma-os.vercel.app/auth",
   "https://vishvakarma-os.vercel.app/**",
   "https://*.vercel.app/auth",
