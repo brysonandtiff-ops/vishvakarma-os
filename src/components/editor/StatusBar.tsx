@@ -77,6 +77,7 @@ export default function StatusBar({
       {canvasZoom !== undefined && (
         <>
           <div role="group" aria-label="Canvas zoom" className="flex shrink-0 items-center rounded-md border border-ws-border bg-ws-toolbar px-1">
+            <span className="px-1 text-xs font-medium text-ws-text" aria-hidden="true">Zoom</span>
             {onZoomOut && <StatusActionButton label="Zoom out" onPress={onZoomOut}><Minus className="h-4 w-4" aria-hidden /></StatusActionButton>}
             <span className="min-w-[5ch] text-center font-mono tabular-nums text-ws-text">{Math.round(canvasZoom * 100)}%</span>
             {onZoomIn && <StatusActionButton label="Zoom in" onPress={onZoomIn}><Plus className="h-4 w-4" aria-hidden /></StatusActionButton>}
