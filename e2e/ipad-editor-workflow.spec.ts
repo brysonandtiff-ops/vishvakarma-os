@@ -84,6 +84,23 @@ async function createNamedLocalProject(page: Page, name: string) {
 test.describe('iPad editor workflow', () => {
   test.setTimeout(120_000);
 
+  test('first-run Skip leaves a touchable full-editor canvas in landscape', async ({ page }) => {
+    await page.setViewportSize(iPadLandscape);
+    await emulateCoarsePointer(page);
+    await page.goto('/editor');
+    await page.getByRole('button', { name: 'Dismiss guided start' }).tap();
+    const welcome = page.getByTestId('first-run-welcome');
+    await welcome.getByRole('button', { name: /skip.*start drawing/i }).tap();
+    await expect(welcome).toBeHidden();
+
+    await page.getByTestId('tool-rail').getByRole('button', { name: 'Wall', exact: true }).tap();
+    const { canvas, box } = await canvasGeometry(page);
+    const y = Math.round(box.height * 0.62);
+    await canvas.tap({ position: { x: Math.round(box.width * 0.32), y } });
+    await canvas.tap({ position: { x: Math.round(box.width * 0.72), y } });
+    await expect.poll(() => readEditorMetricCount(page, 'Walls')).toBe(1);
+  });
+
   test('draws wall, places door, and shows properties on iPad landscape', async ({ page }) => {
     await setupIpadEditor(page, iPadLandscape);
     const initialWalls = await readEditorMetricCount(page, 'Walls');

@@ -76,10 +76,15 @@ export default function StatusBar({
       <div className="ws-status-divider" />
       {canvasZoom !== undefined && (
         <>
-          <div role="group" aria-label="Canvas zoom" className="flex shrink-0 items-center rounded-md border border-ws-border bg-ws-canvas px-1">
+          <div role="group" aria-label="Canvas zoom" className="flex shrink-0 items-center rounded-md border border-ws-border bg-ws-toolbar px-1">
             {onZoomOut && <StatusActionButton label="Zoom out" onPress={onZoomOut}><Minus className="h-4 w-4" aria-hidden /></StatusActionButton>}
             <span className="min-w-[5ch] text-center font-mono tabular-nums text-ws-text">{Math.round(canvasZoom * 100)}%</span>
             {onZoomIn && <StatusActionButton label="Zoom in" onPress={onZoomIn}><Plus className="h-4 w-4" aria-hidden /></StatusActionButton>}
+            {onResetViewport && (
+              <StatusActionButton label="Reset canvas view" onPress={onResetViewport}>
+                Reset view
+              </StatusActionButton>
+            )}
           </div>
           <div className="ws-status-divider" />
         </>
@@ -112,11 +117,6 @@ export default function StatusBar({
       <div className="ws-status-divider" />
       <div className="ml-auto flex items-center gap-2">
         {isCoarsePointer && <EditorMantraToggle />}
-        {onResetViewport && canvasZoom !== undefined && (
-          <StatusActionButton label="Reset canvas view" onPress={onResetViewport}>
-            Reset view
-          </StatusActionButton>
-        )}
       </div>
     </div>
   );
