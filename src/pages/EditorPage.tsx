@@ -1393,6 +1393,7 @@ function EditorWorkspace() {
           snapEnabled={snapEnabled}
           dimensionVisibility={dimensionVisibility}
           canvasZoom={canvasViewport.zoom}
+          planTier={planTier}
           onToggleDimensions={() => engine.setDimensionVisibility(!engine.getDimensionVisibility())}
           onResetViewport={() => engine.resetCanvasViewport()}
           onZoomIn={() => handleStepZoom('in')}

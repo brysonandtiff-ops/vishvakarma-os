@@ -4,6 +4,7 @@ import { STATUS_TOOL_HINTS, TOUCH_POINTER_MODALITY_HINT, TOUCH_STATUS_HINTS, TOO
 import { useCoarsePointer } from '@/hooks/useCoarsePointer';
 import { useReliablePress } from '@/hooks/useReliablePress';
 import type { ToolType, WorkspaceMode } from '@/types';
+import { planTierLabel, type PlanTier } from '@/config/billingPlans';
 import EditorMantraToggle from '@/components/editor/EditorMantraToggle';
 
 function StatusActionButton({
@@ -43,6 +44,7 @@ export default function StatusBar({
   snapEnabled,
   dimensionVisibility,
   canvasZoom,
+  planTier,
   onToggleDimensions,
   onResetViewport,
   onZoomIn,
@@ -56,6 +58,7 @@ export default function StatusBar({
   snapEnabled: boolean;
   dimensionVisibility: boolean;
   canvasZoom?: number;
+  planTier?: PlanTier;
   onToggleDimensions: () => void;
   onResetViewport?: () => void;
   onZoomIn?: () => void;
@@ -73,6 +76,15 @@ export default function StatusBar({
         <strong>{meta.label}</strong>
       </div>
       <span className="hidden min-w-0 truncate lg:block" title={coarseHintTitle}>{hint}</span>
+      {planTier && (
+        <span
+          data-testid="editor-plan-tier"
+          aria-label={`Current plan: ${planTierLabel(planTier)}`}
+          className="shrink-0 rounded-md border border-ws-border px-2 py-1 text-xs font-medium text-ws-text"
+        >
+          {planTierLabel(planTier)}
+        </span>
+      )}
       <div className="ws-status-divider" />
       {canvasZoom !== undefined && (
         <>
