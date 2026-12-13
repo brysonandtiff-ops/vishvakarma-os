@@ -8,6 +8,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      auth_diagnostics_only:
+        description: 'Run read-only authentication diagnostics (not release certification)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -16,8 +22,42 @@ concurrency:
   group: production-certification-${{ github.ref }}
   cancel-in-progress: true
 
+# Manual auth_diagnostics_only is a separate read-only FAIL-closed check.
+# PR/push still execute ALL production certification jobs; never treat a
+# diagnostic run as approval to merge or deploy.
 jobs:
+  auth-diagnostics:
+    name: Read-only Auth diagnostics (NOT release certification)
+    if: github.event_name == 'workflow_dispatch' && inputs.auth_diagnostics_only == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout dispatch SHA
+        uses: actions/checkout@v4
+
+      - name: Verify exact source SHA
+        shell: bash
+        run: test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Test hosted Auth probe
+        run: node --test scripts/quality/check-hosted-auth-public.test.mjs
+
+      - name: Check canonical production authentication URL
+        shell: bash
+        run: |
+          status="$(curl --fail-with-body --location --silent --output /dev/null --write-out '%{http_code}' --max-time 20 https://vishvakarmaos.app/auth)"
+          test "$status" = "200"
+
+      - name: Verify hosted Auth providers (fails closed)
+        run: node scripts/quality/check-hosted-auth-public.mjs
+
   public-hosted-auth-preflight:
+    if: github.event_name != 'workflow_dispatch' || inputs.auth_diagnostics_only != true
     name: Public hosted Auth provider preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -54,6 +94,7 @@ jobs:
         run: node scripts/quality/check-hosted-auth-public.mjs
 
   auth-platform-hardening:
+    if: github.event_name != 'workflow_dispatch' || inputs.auth_diagnostics_only != true
     name: Supabase Auth platform hardening
     # Pin 24.04: ubuntu-latest moved to 26.04 and broke Playwright browser installs.
     runs-on: ubuntu-24.04
@@ -111,6 +152,7 @@ jobs:
         run: pnpm run setup:supabase-auth:hardening
 
   browser-certification:
+    if: github.event_name != 'workflow_dispatch' || inputs.auth_diagnostics_only != true
     name: Cross-browser and strict release certification
     # Pin 24.04: Playwright 1.60 does not support chromium on ubuntu26.04-x64.
     runs-on: ubuntu-24.04
