@@ -108,6 +108,53 @@ describe('local draft recovery', () => {
     }
   });
 
+  it('recognizes recoverable furniture, labels and materials without walls', () => {
+    const draft = buildDraftPayload({
+      projectName: 'Interior concept',
+      walls: [],
+      openings: [],
+      lighting,
+      snapEnabled: true,
+    });
+    expect(hasMeaningfulDraftContent(draft)).toBe(false);
+
+    draft.manifest.furniture = [{
+      id: 'chair-1', type: 'chair', position: { x: 25, y: 60 },
+    }];
+    expect(hasMeaningfulDraftContent(draft)).toBe(true);
+    expect(saveLocalDraft(draft)).toBe(true);
+    expect(readLocalDraft()?.manifest.furniture?.[0]?.id).toBe('chair-1');
+
+    draft.manifest.furniture = [];
+    draft.manifest.labels = [{ id: 'label-1', text: 'Kitchen', position: { x: 5, y: 10 } }];
+    expect(hasMeaningfulDraftContent(draft)).toBe(true);
+
+    draft.manifest.labels = [];
+    draft.manifest.materials = [{
+      id: 'material-1', name: 'Timber', type: 'wood', color: '#a5693f', roughness: 0.7,
+    }];
+    expect(hasMeaningfulDraftContent(draft)).toBe(true);
+  });
+
+  it('rejects incomplete saved manifests before the editor can restore them', () => {
+    const draft = buildDraftPayload({
+      projectName: 'Validation', walls, openings, lighting, snapEnabled: true,
+    });
+    const { metadata: _metadata, ...incompleteManifest } = draft.manifest;
+    window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify({
+      ...draft, manifest: incompleteManifest,
+    }));
+    expect(readLocalDraft()).toBeNull();
+
+    window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify({
+      ...draft, projectName: 42,
+    }));
+    expect(readLocalDraft()).toBeNull();
+
+    window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(draft));
+    expect(readLocalDraft()?.projectName).toBe('Validation');
+  });
+
   it('ignores corrupt local draft payloads instead of crashing recovery', () => {
     window.localStorage.setItem(LOCAL_DRAFT_KEY, 'invalid-json');
     expect(readLocalDraft()).toBeNull();

@@ -1,5 +1,5 @@
 import type { LightingConfig, Opening, ProjectManifest, Wall } from '@/types';
-import { createProjectManifest, PROJECT_SPEC_VERSION } from '@/core/projectModel';
+import { createProjectManifest, isProjectManifest, PROJECT_SPEC_VERSION } from '@/core/projectModel';
 
 export const LOCAL_DRAFT_KEY = 'vishvakarma.os.editor.localDraft.v1';
 export const LOCAL_DRAFT_VERSION = 1;
@@ -68,8 +68,29 @@ export function buildDraftPayload(input: DraftSnapshotInput): LocalDraftPayload 
   });
 }
 
+/** Detect recoverable edits across the full project manifest, not just wall geometry. */
 export function hasMeaningfulDraftContent(payload: LocalDraftPayload) {
-  return payload.manifest.walls.length > 0 || payload.manifest.openings.length > 0;
+  const manifest = payload.manifest;
+  if (manifest.walls.length > 0 || manifest.openings.length > 0 || manifest.materials.length > 0) {
+    return true;
+  }
+  const optionalCollections = [
+    manifest.labels,
+    manifest.dimensions,
+    manifest.rooms,
+    manifest.furniture,
+    manifest.mepSymbols,
+    manifest.plumbingRuns,
+    manifest.landscapeElements,
+    manifest.measurements,
+    manifest.costItems,
+    manifest.staircases,
+    manifest.ceilingZones,
+    manifest.fixtures,
+    manifest.terrain,
+    manifest.roofs,
+  ];
+  return optionalCollections.some((items) => Array.isArray(items) && items.length > 0);
 }
 
 export function saveLocalDraft(payload: LocalDraftPayload) {
@@ -94,11 +115,13 @@ export function readLocalDraft(): LocalDraftPayload | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<LocalDraftPayload>;
     if (parsed.version !== LOCAL_DRAFT_VERSION) return null;
-    if (!parsed.manifest || !Array.isArray(parsed.manifest.walls) || !Array.isArray(parsed.manifest.openings)) {
-      return null;
-    }
-
-    if (parsed.manifest.version !== PROJECT_SPEC_VERSION) {
+    if (
+      typeof parsed.projectName !== 'string' ||
+      typeof parsed.savedAt !== 'string' ||
+      (parsed.projectId !== null && typeof parsed.projectId !== 'string') ||
+      !isProjectManifest(parsed.manifest) ||
+      parsed.manifest.version !== PROJECT_SPEC_VERSION
+    ) {
       return null;
     }
 
