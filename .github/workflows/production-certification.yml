@@ -17,6 +17,42 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  public-hosted-auth-preflight:
+    name: Public hosted Auth provider preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact PR head
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Checkout main or manual dispatch
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+
+      - name: Verify exact checkout
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            expected="${{ github.event.pull_request.head.sha }}"
+          else
+            expected="${{ github.sha }}"
+          fi
+          test "$(git rev-parse HEAD)" = "$expected"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Test public Auth probe
+        run: node --test scripts/quality/check-hosted-auth-public.test.mjs
+
+      - name: Verify actual hosted Auth provider settings
+        run: node scripts/quality/check-hosted-auth-public.mjs
+
   auth-platform-hardening:
     name: Supabase Auth platform hardening
     # Pin 24.04: ubuntu-latest moved to 26.04 and broke Playwright browser installs.
