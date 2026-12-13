@@ -1,0 +1,84 @@
+{
+  "schema": "sire.review-only-source-recovery/v1",
+  "project": "brysonandtiff-ops/vishvakarma-os",
+  "goal": "Preserve reviewed unfinished source variants with their original bases and hashes.",
+  "authorised_executor": "Owner-authorised ChatGPT deep follow-up through the connected phone Git workflow.",
+  "requirements": [
+    "Preserve owner worktrees and indexes",
+    "Do not apply old variants over current source",
+    "Keep canonical assets and original patch bytes intact",
+    "Publish only where branch writes do not deploy or require paid jobs"
+  ],
+  "status": "RECOVERED_FOR_REVIEW_NOT_INTEGRATED",
+  "completion_criteria": "Every archive decompresses to its reviewed patch hash; each provenance record retains the captured base and selected file hashes; Git publication is separately receipted.",
+  "created_at_utc": "2026-12-13T13:24:11.514137+00:00",
+  "archive_parent_commit": "2040c2d9f7f828c304cf3b503f7b9e44fb38b7c3",
+  "independent_review_plan_sha256": "7a31dd431412000a5c76b0f649e95fefc8cb927cc5063a9341f025e4739e812a",
+  "review_verdict": "PASS_ARCHIVAL_PRESERVATION_ONLY_WITH_EXPLICIT_BASELINE_LIMIT",
+  "records": [
+    {
+      "tag": "35-home-vishvakarma-os-build",
+      "repository": "brysonandtiff-ops/vishvakarma-os",
+      "original_worktree": "/data/data/com.termux/files/home/vishvakarma-os-build",
+      "base_commit": "2040c2d9f7f828c304cf3b503f7b9e44fb38b7c3",
+      "patch_file": "35-home-vishvakarma-os-build.patch",
+      "patch_sha256": "8c28e48b6b6c471218dafeda74f1e46eb7a84ce5bc0be5793c2c4f4d99b90639",
+      "patch_bytes": 46294,
+      "selected_files": 12,
+      "source_hashes": {
+        "e2e/marketing-pages.spec.ts": "85d5752c7dd1c41a1f5592653bf407138bcad0798ff48cdd0643b525588a8c7a",
+        "src/components/editor/Viewport3D.tsx": "aea7e26050805c2036db6653d564d7efae4b8fda3e1a0e26a58a45dc1706cb4b",
+        "src/pages/EditorPage.tsx": "6af61e24f673bdc9c2d5e8f840c89d33183fe789b335392ff98a7651f249ddec",
+        "src/pages/LandingPage.tsx": "e6eeb2ad964ca4cf57439b80d947788df70b4459b916a1732dab229f09c7cf62",
+        "src/pages/ThreeDRoomPage.tsx": "54851541001498ba7ab1f9ec0e6945fd3a2b64119e8fa20562c644c900b794ce",
+        "src/styles/entries/marketing.ts": "728b2163db10a2a378a7df8bae1b9f34758bbd370b355db5867b1366a36663e5",
+        "src/editor/roomNavigation.test.ts": "60caaa55e7fceee1e6c1445157ca62be17b2bee9f7fd8e21af24e4fe02d97aa8",
+        "src/editor/roomNavigation.ts": "3fb8fb186b02780f2c6db947015caa231bf52068e7f8ad52a6c1544d895a93e4",
+        "src/styles/vish-home-welcome.css": "45504fe8dd3804eb707398530c6b320a48eda3b0880d050f3991eeb75f3fe222",
+        "src/test/homeWelcomeExperience.test.ts": "41d5f15100dd3eadcf713ec1530bd83ae663a22666f40c4151add461ddffeda4",
+        "src/utils/walkMovement.test.ts": "5088f527286d722df3a0b061fd81a1ec9140bfd8eac701feda37b1fe84cb1c55",
+        "src/utils/walkMovement.ts": "b7d7f6b99e8ccc2cab35227e9fd4e99f68c8fd16ad07c71782c01e8b3defe32a"
+      },
+      "remote_known_entries": 0,
+      "remote_unmatched_entries": 12,
+      "capture_state": "CAPTURED_NOT_INTEGRATED",
+      "decision": "ARCHIVE_REVIEW_ONLY_PATCH",
+      "archive_relative_path": "docs/recovery/codex-20261213/patches/35-home-vishvakarma-os-build.patch",
+      "canonical_tag": "35-home-vishvakarma-os-build",
+      "source_patch_path": "/data/data/com.termux/files/home/downloads/sire-deep-phone-audit-20261213-itcnuvyr/patches/35-home-vishvakarma-os-build.patch",
+      "validation_record": "validation_records/35-home-vishvakarma-os-build.json",
+      "changed_blob_hashes_match": true,
+      "patch_apply_check_exit": 0,
+      "binary_patch_sections": 0,
+      "evidence_paths": [],
+      "content_scope": "Historical source snapshot only; not applied to current product code and not acceptance/runtime proof.",
+      "reconstructed_tree": "cff04f3c961e8a8e0ef42a7ce40b530b3cfaa6c3"
+    }
+  ],
+  "archives": [
+    {
+      "repository": "brysonandtiff-ops/vishvakarma-os",
+      "tag": "35-home-vishvakarma-os-build",
+      "source_path": "/data/data/com.termux/files/home/downloads/sire-deep-phone-audit-20261213-itcnuvyr/patches/35-home-vishvakarma-os-build.patch",
+      "target_path": "docs/recovery/codex-20261213/patches/35-home-vishvakarma-os-build.patch",
+      "filename": "35-home-vishvakarma-os-build.patch",
+      "sha256": "8c28e48b6b6c471218dafeda74f1e46eb7a84ce5bc0be5793c2c4f4d99b90639",
+      "bytes": 46294,
+      "archive_path": "docs/recovery/codex-20261213/initial/patches/35-home-vishvakarma-os-build.patch.gz",
+      "compressed_sha256": "af3cdf8dbca2544bdd2d91758ff0496a4da4ff9e03b2a21ea3bc5ee812f97b9a",
+      "compressed_bytes": 13363
+    }
+  ],
+  "skipped_remote_covered_records": [],
+  "review_limits": [
+    "All33 patch files matched original capture hashes and reconstructed all changed-source hashes. No source code, tests or UI were executed.",
+    "Complete content review was focused on primary SIRE; remaining archives received integrity, path/mode, conflict and credential-pattern scans plus base/application checks. This is not a comprehensive security audit.",
+    "One synthetic credential URL in an unsafe-URL rejection test appears in records01 and19; it is not an operational credential and is retained as a test fixture.",
+    "Exact remote-history byte matches are not necessarily current default-branch versions.",
+    "Temporary indexes and object directories were used. Owner indexes remained unchanged; lazy fetch and network Git protocols were disabled.",
+    "Archive files are documents containing patches, not applied product changes. Preserve original patch hashes, base commits and per-record provenance.",
+    "Tags21/22 share one raw patch but both original base/provenance records are retained. Tags20/24 require only remote provenance. Tags33/34 remain held with private captures intact."
+  ],
+  "runtime_verification": "NOT_RUN_FOR_ARCHIVED_VARIANTS",
+  "source_application": "NONE"
+}
