@@ -737,14 +737,13 @@ function WalkRig({ moveRef, keyboard = false }: { moveRef: MutableRefObject<{ x:
   const forward = useMemo(() => new THREE.Vector3(), []);
   const right = useMemo(() => new THREE.Vector3(), []);
   useEffect(() => {
-    if (!keyboard) return;
     const held = new Set<string>();
     const clear = () => {
       held.clear();
       moveRef.current = { x: 0, z: 0 };
     };
     const update = (event: KeyboardEvent) => {
-      if (!document.pointerLockElement?.contains(gl.domElement) || !['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) return;
+      if (!keyboard || !document.pointerLockElement?.contains(gl.domElement) || !['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(event.code)) return;
       if (event.type === 'keydown') held.add(event.code);
       else held.delete(event.code);
       moveRef.current = {
@@ -756,12 +755,14 @@ function WalkRig({ moveRef, keyboard = false }: { moveRef: MutableRefObject<{ x:
     window.addEventListener('keyup', update);
     window.addEventListener('blur', clear);
     document.addEventListener('pointerlockchange', clear);
+    document.addEventListener('visibilitychange', clear);
     return () => {
       clear();
       window.removeEventListener('keydown', update);
       window.removeEventListener('keyup', update);
       window.removeEventListener('blur', clear);
       document.removeEventListener('pointerlockchange', clear);
+      document.removeEventListener('visibilitychange', clear);
     };
   }, [gl, keyboard, moveRef]);
 

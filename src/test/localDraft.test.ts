@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   buildDraftPayload,
   clearLocalDraft,
@@ -80,6 +80,79 @@ describe('local draft recovery', () => {
     expect(recovered?.manifest.walls[0]?.id).toBe('wall-1');
     expect(recovered?.manifest.openings[0]?.id).toBe('door-1');
     expect(recovered?.manifest.snapToGrid).toBe(false);
+  });
+
+  it('keeps the previous snapshot when a replacement exceeds quota', () => {
+    const draft = buildDraftPayload({ projectName: 'Saved', lighting, walls, openings, snapEnabled: true });
+    expect(saveLocalDraft(draft)).toBe(true);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage full', 'QuotaExceededError');
+    });
+    try {
+      expect(saveLocalDraft({ ...draft, projectName: 'New' })).toBe(false);
+      expect(readLocalDraft()?.projectName).toBe('Saved');
+    } finally {
+      write.mockRestore();
+    }
+  });
+
+  it('allows sample recovery when browser storage access is denied', () => {
+    const storage = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Access denied', 'SecurityError');
+    });
+    try {
+      expect(readLocalDraft()).toBeNull();
+      expect(() => clearLocalDraft()).not.toThrow();
+    } finally {
+      storage.mockRestore();
+    }
+  });
+
+  it('recognizes recoverable furniture, labels and materials without walls', () => {
+    const draft = buildDraftPayload({
+      projectName: 'Interior concept',
+      walls: [],
+      openings: [],
+      lighting,
+      snapEnabled: true,
+    });
+    expect(hasMeaningfulDraftContent(draft)).toBe(false);
+
+    draft.manifest.furniture = [{
+      id: 'chair-1', type: 'chair', position: { x: 25, y: 60 },
+    }];
+    expect(hasMeaningfulDraftContent(draft)).toBe(true);
+    expect(saveLocalDraft(draft)).toBe(true);
+    expect(readLocalDraft()?.manifest.furniture?.[0]?.id).toBe('chair-1');
+
+    draft.manifest.furniture = [];
+    draft.manifest.labels = [{ id: 'label-1', text: 'Kitchen', position: { x: 5, y: 10 } }];
+    expect(hasMeaningfulDraftContent(draft)).toBe(true);
+
+    draft.manifest.labels = [];
+    draft.manifest.materials = [{
+      id: 'material-1', name: 'Timber', type: 'wood', color: '#a5693f', roughness: 0.7,
+    }];
+    expect(hasMeaningfulDraftContent(draft)).toBe(true);
+  });
+
+  it('rejects incomplete saved manifests before the editor can restore them', () => {
+    const draft = buildDraftPayload({
+      projectName: 'Validation', walls, openings, lighting, snapEnabled: true,
+    });
+    const { metadata: _metadata, ...incompleteManifest } = draft.manifest;
+    window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify({
+      ...draft, manifest: incompleteManifest,
+    }));
+    expect(readLocalDraft()).toBeNull();
+
+    window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify({
+      ...draft, projectName: 42,
+    }));
+    expect(readLocalDraft()).toBeNull();
+
+    window.localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify(draft));
+    expect(readLocalDraft()?.projectName).toBe('Validation');
   });
 
   it('ignores corrupt local draft payloads instead of crashing recovery', () => {

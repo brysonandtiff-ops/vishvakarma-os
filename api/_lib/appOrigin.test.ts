@@ -88,7 +88,7 @@ describe('trusted app origin policy', () => {
   it('rejects lookalike, credential-bearing, and non-http origins', () => {
     const env = { APP_URL: undefined, VERCEL: '1' };
 
-    expect(isTrustedAppOrigin('https://vishvakarma-os.app.attacker.example', env)).toBe(false);
+    expect(isTrustedAppOrigin('https://vishvakarmaos.app.attacker.example', env)).toBe(false);
     expect(isTrustedAppOrigin('https://user:pass@vishvakarma-os.app', env)).toBe(false);
     expect(isTrustedAppOrigin('javascript:alert(1)', env)).toBe(false);
   });

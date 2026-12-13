@@ -19,4 +19,4 @@ Disallow: /world-records
 Disallow: /3d-room
 Disallow: /cast/
 
-Sitemap: https://vishvakarma-os.app/sitemap.xml
+Sitemap: https://vishvakarmaos.app/sitemap.xml

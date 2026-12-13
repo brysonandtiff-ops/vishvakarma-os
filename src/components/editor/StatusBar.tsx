@@ -4,6 +4,7 @@ import { STATUS_TOOL_HINTS, TOUCH_POINTER_MODALITY_HINT, TOUCH_STATUS_HINTS, TOO
 import { useCoarsePointer } from '@/hooks/useCoarsePointer';
 import { useReliablePress } from '@/hooks/useReliablePress';
 import type { ToolType, WorkspaceMode } from '@/types';
+import { planTierLabel, type PlanTier } from '@/config/billingPlans';
 import EditorMantraToggle from '@/components/editor/EditorMantraToggle';
 
 function StatusActionButton({
@@ -43,6 +44,7 @@ export default function StatusBar({
   snapEnabled,
   dimensionVisibility,
   canvasZoom,
+  planTier,
   onToggleDimensions,
   onResetViewport,
   onZoomIn,
@@ -56,6 +58,7 @@ export default function StatusBar({
   snapEnabled: boolean;
   dimensionVisibility: boolean;
   canvasZoom?: number;
+  planTier?: PlanTier;
   onToggleDimensions: () => void;
   onResetViewport?: () => void;
   onZoomIn?: () => void;
@@ -73,13 +76,28 @@ export default function StatusBar({
         <strong>{meta.label}</strong>
       </div>
       <span className="hidden min-w-0 truncate lg:block" title={coarseHintTitle}>{hint}</span>
+      {planTier && (
+        <span
+          data-testid="editor-plan-tier"
+          aria-label={`Current plan: ${planTierLabel(planTier)}`}
+          className="shrink-0 rounded-md border border-ws-border px-2 py-1 text-xs font-medium text-ws-text"
+        >
+          {planTierLabel(planTier)}
+        </span>
+      )}
       <div className="ws-status-divider" />
       {canvasZoom !== undefined && (
         <>
-          <div role="group" aria-label="Canvas zoom" className="flex shrink-0 items-center rounded-md border border-ws-border bg-ws-canvas px-1">
+          <div role="group" aria-label="Canvas zoom" className="flex shrink-0 items-center rounded-md border border-ws-border bg-ws-toolbar px-1">
+            <span className="px-1 text-xs font-medium text-ws-text" aria-hidden="true">Zoom</span>
             {onZoomOut && <StatusActionButton label="Zoom out" onPress={onZoomOut}><Minus className="h-4 w-4" aria-hidden /></StatusActionButton>}
             <span className="min-w-[5ch] text-center font-mono tabular-nums text-ws-text">{Math.round(canvasZoom * 100)}%</span>
             {onZoomIn && <StatusActionButton label="Zoom in" onPress={onZoomIn}><Plus className="h-4 w-4" aria-hidden /></StatusActionButton>}
+            {onResetViewport && (
+              <StatusActionButton label="Reset canvas view" onPress={onResetViewport}>
+                Reset view
+              </StatusActionButton>
+            )}
           </div>
           <div className="ws-status-divider" />
         </>
@@ -112,11 +130,6 @@ export default function StatusBar({
       <div className="ws-status-divider" />
       <div className="ml-auto flex items-center gap-2">
         {isCoarsePointer && <EditorMantraToggle />}
-        {onResetViewport && canvasZoom !== undefined && (
-          <StatusActionButton label="Reset canvas view" onPress={onResetViewport}>
-            Reset view
-          </StatusActionButton>
-        )}
       </div>
     </div>
   );

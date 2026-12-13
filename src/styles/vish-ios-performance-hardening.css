@@ -53,7 +53,7 @@ body {
 .vish-login-page,
 .vish-workspace-shell,
 .vish-editor-shell,
-.bg-ws-canvas {
+.vish-cast-viewer {
   min-height: var(--vish-screen-h);
   min-width: 0;
   contain: layout style;

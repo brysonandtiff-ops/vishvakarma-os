@@ -44,7 +44,8 @@ test.describe('Akasha Cast', () => {
     }
 
     await expect(panel).toHaveCount(0);
-    await expect(page.getByText('starter', { exact: true }).first()).toBeVisible();
+    await expect(page.getByTestId('editor-plan-tier')).toHaveAccessibleName('Current plan: Starter');
+    await expect(page.getByTestId('editor-plan-tier')).toHaveText('Starter');
   });
 
   test('local cast start exposes viewer link and viewer page shell', async ({ browser }) => {
